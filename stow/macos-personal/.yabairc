@@ -47,6 +47,9 @@ yabai -m config \
     external_bar main:0:0
     #external_bar main:0:28
 
+# for some random windows
+yabai -m space s9 --layout float
+
 # Все окна на одном уровне
 yabai -m rule --add app=".*" sub-layer=normal
 

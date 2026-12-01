@@ -55,16 +55,15 @@ yabai -m config \
 ~/.config/yabai/top-up-spaces-hs.sh
 ~/.config/yabai/rebalance_spaces.py
 
+# for some random windows
+yabai -m space s9 --layout float
+
 # --- Всегда плавающие (manage=off) ---
 yabai -m rule --add app="^Finder$" manage=off
 yabai -m rule --add app="^System Settings$" manage=off
 #yabai -m rule --add app="^Calendar$" manage=off
 yabai -m rule --add app="^BetterTouchTool$" manage=off
 yabai -m rule --add app="^Screenshots in Yandex.Disk$" manage=off
-yabai -m rule --add app="^Folx$" manage=off
-yabai -m rule --add app="^Brain.fm$" manage=off
-yabai -m rule --add app="^Raycast$" manage=off
-yabai -m rule --add app="^Albion Online Client$" manage=off
 yabai -m rule --add app="^Cisco AnyConnect Secure Mobility Client$" manage=off
 yabai -m rule --add app="^AmneziaVPN$" manage=off
 yabai -m rule --add app="^Yandex Music$" manage=off
