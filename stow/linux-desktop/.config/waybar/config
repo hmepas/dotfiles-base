@@ -17,6 +17,7 @@
         "memory",
         "pulseaudio",
         "bluetooth",
+        "custom/trackpad-battery",
         "hyprland/language",
         "clock",
         "custom/keybindings",
@@ -91,6 +92,13 @@
 
     "memory": {
         "format": "󰍛 {}%"
+    },
+
+    "custom/trackpad-battery": {
+        "exec": "for d in /sys/class/power_supply/hid-*; do [ -r \"$d/model_name\" ] || continue; case \"$(cat \"$d/model_name\")\" in *\"Magic Trackpad\"*) cap=$(cat \"$d/capacity\" 2>/dev/null); st=$(cat \"$d/status\" 2>/dev/null); if [ -n \"$cap\" ] && [ \"$st\" != \"Charging\" ] && [ \"$cap\" -lt 25 ]; then cls=warning; [ \"$cap\" -lt 10 ] && cls=critical; printf '{\"text\":\"󰟸 󰂃 %s%%\",\"tooltip\":\"Magic Trackpad: %s%% — пора поставить на зарядку\",\"class\":\"%s\"}\\n' \"$cap\" \"$cap\" \"$cls\"; else printf '{\"text\":\"\"}\\n'; fi; exit 0;; esac; done; printf '{\"text\":\"\"}\\n'",
+        "return-type": "json",
+        "interval": 30,
+        "tooltip": true
     },
 
     "hyprland/language": {

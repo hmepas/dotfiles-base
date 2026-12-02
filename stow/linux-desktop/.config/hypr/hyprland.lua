@@ -288,6 +288,26 @@ hl.window_rule({
     workspace  = "7",
 })
 
+-- Soldat (638490): keep windowed and banish Wine's empty-title explorer.exe
+-- helper window so it does not appear as a fullscreen white backdrop.
+hl.window_rule({
+    name       = "soldat-windowed",
+    match      = { class = "^(steam_app_638490)$" },
+    fullscreen = false,
+    float      = true,
+    center     = true,
+    workspace  = "7",
+})
+
+hl.window_rule({
+    name       = "soldat-hide-explorer",
+    match      = { class = "^(steam_app_638490)$", title = "^$" },
+    fullscreen = false,
+    float      = true,
+    no_focus   = true,
+    workspace  = "special:hidden silent",
+})
+
 -- Pin apps to their dedicated workspaces
 hl.window_rule({
     name      = "pin-obsidian",
@@ -336,23 +356,51 @@ hl.config({
 
         follow_mouse = 1,
 
+        -- Touchpad-only settings (do not affect the gaming mouse; apply over both BT and USB-C).
         touchpad = {
-            natural_scroll = false,
+            natural_scroll          = true,  -- macOS-like scroll direction (touchpad only)
+            scroll_factor           = 0.5,   -- tame Magic Trackpad's fast Linux two-finger scroll
+            clickfinger_behavior    = true,  -- physical press: 1f=LMB, 2f=RMB, 3f=MMB (macOS-style)
+            tap_to_click            = true,  -- Hyprland default: true
+            tap_and_drag            = true,  -- Hyprland default: true
+            drag_lock               = 0,     -- Hyprland default: 0 (off)
+            drag_3fg                = 0,     -- Hyprland default: 0 (off; 3-finger swipe switches workspaces)
+            disable_while_typing    = false, -- external desktop trackpad: don't pause on key presses / modifiers
+            middle_button_emulation = false, -- Hyprland default: false (3-finger clickfinger handles MMB)
         },
 
         repeat_rate  = 50,
         repeat_delay = 200,
 
-        -- mouse settings, everything is in mouse memory
-        sensitivity = 0,
+        -- Mouse settings: everything is in mouse memory, 1:1 flat profile with zero acceleration.
+        natural_scroll = false,
+        sensitivity    = 0,
+        accel_profile  = "flat",
 
-        -- no accel at all
-        accel_profile = "flat",
+        -- Must stay false so per-device `accel_profile = "adaptive"` works on the Magic Trackpad.
+        -- Global `accel_profile = "flat"` + `sensitivity = 0` already gives the mouse 1:1 unaccelerated input.
+        force_no_accel = false,
+    },
 
-        -- extra insurance to ignore libinput acceleration settings
-        force_no_accel = true,
+    -- Short, macOS-like 3-finger workspace swipe.
+    gestures = {
+        workspace_swipe_distance           = 120,  -- default: 300
+        workspace_swipe_cancel_ratio       = 0.25, -- default: 0.5
+        workspace_swipe_min_speed_to_force = 15,   -- default: 30
+        workspace_swipe_invert             = true, -- default: true
+        workspace_swipe_direction_lock     = true, -- default: true
     },
 })
+
+-- Apple Magic Trackpad (Bluetooth uses the first name; USB-C exposes both interfaces).
+-- Adaptive acceleration + lower sensitivity here only, leaving the Logitech G500s flat at 0.
+for _, name in ipairs({ "apple-inc.-magic-trackpad", "apple-inc.-magic-trackpad-1" }) do
+    hl.device({
+        name          = name,
+        accel_profile = "adaptive",
+        sensitivity   = 0.2,
+    })
+end
 
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
@@ -530,7 +578,7 @@ bind(hyper .. " + G", "Приложения", "Открыть или сфоку�
 
 -- not working, while hyprctl globalshortcuts shows toggle_quick_terminal
 -- hl.bind(mainMod .. " + slash", hl.dsp.global("toggle_quick_terminal"))
-bind(mainMod .. " + slash", "Терминал", "Передать Super+/ быстрому терминалу", hl.dsp.pass({ window = "class:^(com\\.mitchellh\\.ghostty\\.quickterm)$" }))
+-- bind(mainMod .. " + slash", "Терминал", "Передать Super+/ быстрому терминалу", hl.dsp.pass({ window = "class:^(com\\.mitchellh\\.ghostty\\.quickterm)$" }))
 
 -- Clipboard history
 bind(mainMod .. " + ALT + c", "Буфер обмена", "История буфера обмена", hl.dsp.exec_cmd([[cliphist list | rofi -dmenu --matching fuzzy | cliphist decode | tee >(wl-copy) | wl-copy -p && wtype -M shift -k Insert -m shift]]))
@@ -542,6 +590,11 @@ bind("SHIFT + Print", "Снимки экрана", "Снять весь мони
 
 -- OBS
 bind(mainMod .. " + F1", "Система", "Начать или остановить запись OBS", hl.dsp.exec_cmd("~/.config/hypr/obs_toggle.sh"))
+
+-- Computer use: handoff mode shared by all agent harnesses (~/bin/cu). Only these
+-- binds or a manual `cu on` arm it; Escape is the breaker.
+bind(mainMod .. " + F12", "Система", "Отдать управление агенту (computer use ON)", hl.dsp.exec_cmd("~/bin/cu on"))
+bind(mainMod .. " + Escape", "Система", "Забрать управление у агента (computer use OFF)", hl.dsp.exec_cmd("~/bin/cu off"))
 
 -- Cheatsheet: Caps Lock is Hyper in this configuration.
 bind(hyper .. " + H", "Справка", "Поиск по всем сочетаниям", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybindings-cheatsheet.py --rofi"))

@@ -9,7 +9,7 @@ window#waybar {
     transition-duration: .5s;
 }
 
-#cpu, #temperature, #custom-gpu, #memory, #pulseaudio, #bluetooth, #clock, #custom-keybindings {
+#cpu, #temperature, #custom-gpu, #memory, #pulseaudio, #bluetooth, #custom-trackpad-battery, #clock, #custom-keybindings {
     padding: 0 10px;
     margin: 4px 2px;
     background: rgba(255, 255, 255, 0.05);
@@ -32,6 +32,14 @@ window#waybar {
 #custom-gpu { color: #bb9af7; }
 #temperature { color: #f7768e; }
 #temperature.critical {
+    background: #f7768e;
+    color: #1a1b26;
+}
+#custom-trackpad-battery.warning {
+    color: #e0af68;
+    border-bottom-color: #e0af68;
+}
+#custom-trackpad-battery.critical {
     background: #f7768e;
     color: #1a1b26;
 }
