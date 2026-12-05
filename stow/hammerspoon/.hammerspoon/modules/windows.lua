@@ -101,8 +101,8 @@ kbd.bind(alt, "j", function()
 end)
 
 kbd.register(alt, "n / p", "Cycle space windows")
-kbd.bind(alt, "n", function() wm.helper("cycle-space-windows.sh", "next") end)
-kbd.bind(alt, "p", function() wm.helper("cycle-space-windows.sh", "prev") end)
+kbd.bind(alt, "n", function() wm.cmd({ "window", "--focus", "next" }) end)
+kbd.bind(alt, "p", function() wm.cmd({ "window", "--focus", "prev" }) end)
 
 -- Warp (move into split)
 kbd.register(alt_shift, "h j k l", "Warp window into split")
@@ -143,10 +143,10 @@ kbd.bind(hyper, "return", "Native fullscreen", function() wm.cmd({ "window", "--
 
 -- Smart resize
 kbd.register(hyper, "= / -", "Resize grow / shrink")
-kbd.bind(hyper, "=", function() wm.helper("smart-resize.sh", "grow", "50") end)
-kbd.bind(hyper, "-", function() wm.helper("smart-resize.sh", "shrink", "50") end)
+kbd.bind(hyper, "=", function() wm.cmd({ "window", "--resize", "grow:50" }) end)
+kbd.bind(hyper, "-", function() wm.cmd({ "window", "--resize", "shrink:50" }) end)
 
 -- Resize perpendicular (uncle)
 kbd.register(cmd_alt_ctrl, "= / -", "Resize perpendicular (uncle)")
-kbd.bind(cmd_alt_ctrl, "=", function() wm.helper("smart-resize.sh", "shrink", "50", "uncle") end)
-kbd.bind(cmd_alt_ctrl, "-", function() wm.helper("smart-resize.sh", "grow", "50", "uncle") end)
+kbd.bind(cmd_alt_ctrl, "=", function() wm.cmd({ "window", "uncle", "--resize", "shrink:50" }) end)
+kbd.bind(cmd_alt_ctrl, "-", function() wm.cmd({ "window", "uncle", "--resize", "grow:50" }) end)
