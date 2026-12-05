@@ -1,36 +1,15 @@
--- Per-host configuration and shared paths.
+-- Shared paths.
 
 local M = {}
 
 local home = os.getenv("HOME")
 
--- Three host modes:
---   1. yabai + SIP disabled  (personal mac)    → IS_YABAI && SIP_DISABLED
---   2. yabai + SIP enabled   (work mac)        → IS_YABAI && !SIP_DISABLED
---   3. no yabai              (anything else)   → !IS_YABAI
---
--- IS_YABAI is inferred from presence of ~/.yabairc (yabai's own config
--- file — exists by definition on a yabai-managed host).
-M.IS_YABAI = hs.fs.attributes(home .. "/.yabairc") ~= nil
+-- obi-wm: status bar + window manager. Its CLI takes yabai-style `-m` commands.
+M.OBI_BIN = "/opt/homebrew/opt/obi/obi.app/Contents/MacOS/obi"
 
--- SIP_DISABLED gates scripting-addition-requiring features (sticky,
--- scratchpads, sub-layer, opacity, shadow). Programma
--- minimum marker file: `touch ~/.sip_disabled` on a host where SIP
--- is actually off and yabai SA is loaded.
-M.SIP_DISABLED = hs.fs.attributes(home .. "/.sip_disabled") ~= nil
-
--- Convenience: SA features available iff yabai is here AND SIP is off.
-M.IS_YABAI_SA = M.IS_YABAI and M.SIP_DISABLED
-
--- yabai binary
-M.YABAI_BIN = "/opt/homebrew/bin/yabai"
-if not hs.fs.attributes(M.YABAI_BIN) then
-  M.YABAI_BIN = "/usr/local/bin/yabai"
-end
-
--- Helper script roots (yabai mac only)
-M.YABAI_HELPERS = home .. "/.config/yabai"
-M.SKHD_SCRIPTS  = home .. "/.config/skhd/applescripts"
+-- Hotkey helper scripts (stow package macos-obi-scripts).
+M.OBI_HELPERS = home .. "/.config/obi/scripts"
+M.SKHD_SCRIPTS = home .. "/.config/skhd/applescripts"
 
 -- obi mode badge file (must match mode_file in ~/.config/obi/config.toml)
 M.OBI_MODE_FILE = home .. "/Library/Caches/obi/mode"

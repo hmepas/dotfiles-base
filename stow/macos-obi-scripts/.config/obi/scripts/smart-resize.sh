@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Smart resize for yabai: grow/shrink независимо от ориентации сплита.
+# Smart resize for obi-wm: grow/shrink независимо от ориентации сплита.
 # usage: smart-resize.sh grow [STEP] | shrink [STEP]
 set -euo pipefail
+
+# obi-wm CLI (yabai-style -m commands). Hammerspoon passes OBI_BIN.
+OBI_BIN="${OBI_BIN:-/opt/homebrew/opt/obi/obi.app/Contents/MacOS/obi}"
+obi() { "$OBI_BIN" "$@"; }
 
 ACTION="${1:-grow}"
 STEP="${2:-30}"   # базовый шаг в пикселях
@@ -11,7 +15,7 @@ jqbin=$(command -v jq || true)
 [ -z "$jqbin" ] && { echo "jq not found. brew install jq"; exit 1; }
 
 # текущее окно
-WJSON="$(yabai -m query --windows --window $WSEL 2>/dev/null || echo '{}')"
+WJSON="$(obi -m query --windows --window $WSEL 2>/dev/null || echo '{}')"
 FLOATING=`echo $WJSON       | jq -r '."is-floating" // "false"'`
 SPLIT_TYPE=`echo $WJSON     | jq -r '."split-type" // "horisontal"'`
 SPLIT_CHILD=`echo $WJSON    | jq -r '."split-child" // "first_child"'`
@@ -30,7 +34,7 @@ if [[ "$FLOATING" == "true" ]]; then
     NW=$(( FW - STEP*2 )); [ $NW -lt 200 ] && NW=200
     NH=$(( FH - STEP*2 )); [ $NH -lt 120 ] && NH=120
   fi
-  yabai -m window --resize abs:"$NW":"$NH"
+  obi -m window --resize abs:"$NW":"$NH"
   exit 0
 fi
 
@@ -39,15 +43,15 @@ fi
 grow() {
     if [ "$SPLIT_TYPE" = "vertical" ]; then
         if [ "$SPLIT_CHILD" = "first_child" ]; then
-          yabai -m window $WSEL --resize right:"$STEP":0
+          obi -m window $WSEL --resize right:"$STEP":0
         else
-          yabai -m window $WSEL  --resize left:-"$STEP":0
+          obi -m window $WSEL  --resize left:-"$STEP":0
         fi
     else # horizontal
         if [ "$SPLIT_CHILD" = "first_child" ]; then
-          yabai -m window $WSEL  --resize bottom:0:"$STEP"
+          obi -m window $WSEL  --resize bottom:0:"$STEP"
         else
-          yabai -m window $WSEL  --resize top:0:-"$STEP"
+          obi -m window $WSEL  --resize top:0:-"$STEP"
         fi
     fi
 }
@@ -55,15 +59,15 @@ grow() {
 shrink() {
     if [ "$SPLIT_TYPE" = "vertical" ]; then
         if [ "$SPLIT_CHILD" = "first_child" ]; then
-          yabai -m window $WSEL  --resize right:-"$STEP":0
+          obi -m window $WSEL  --resize right:-"$STEP":0
         else
-          yabai -m window $WSEL  --resize left:"$STEP":0
+          obi -m window $WSEL  --resize left:"$STEP":0
         fi
     else # horizontal
         if [ "$SPLIT_CHILD" = "first_child" ]; then
-          yabai -m window $WSEL  --resize bottom:0:-"$STEP"
+          obi -m window $WSEL  --resize bottom:0:-"$STEP"
         else
-          yabai -m window $WSEL  --resize top:0:"$STEP"
+          obi -m window $WSEL  --resize top:0:"$STEP"
         fi
     fi
 }

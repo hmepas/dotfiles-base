@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# obi-wm CLI (yabai-style -m commands). Hammerspoon passes OBI_BIN.
+OBI_BIN="${OBI_BIN:-/opt/homebrew/opt/obi/obi.app/Contents/MacOS/obi}"
+obi() { "$OBI_BIN" "$@"; }
+
 # зависимости
-command -v yabai >/dev/null 2>&1 || { echo "yabai not found in PATH" >&2; exit 1; }
+[ -x "$OBI_BIN" ] || { echo "obi not found at $OBI_BIN" >&2; exit 1; }
 command -v jq    >/dev/null 2>&1 || { echo "jq not found in PATH" >&2; exit 1; }
 command -v osascript >/dev/null 2>&1 || { echo "osascript not found" >&2; exit 1; }
 
 # helper: получить список id окон Ghostty
 get_ids() {
-  yabai -m query --windows \
+  obi -m query --windows \
     | jq -c 'map(select(.subrole=="AXStandardWindow" and .app=="Ghostty")) | map(.id)'
 }
 
@@ -41,4 +45,4 @@ if [[ -z "${new_win_id:-}" || "$new_win_id" == "null" ]]; then
   exit 1
 fi
 
-yabai -m window "$new_win_id" --space mouse --focus "$new_win_id"
+obi -m window "$new_win_id" --space mouse --focus "$new_win_id"

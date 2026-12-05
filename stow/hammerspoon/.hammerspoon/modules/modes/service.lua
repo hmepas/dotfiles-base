@@ -1,10 +1,10 @@
--- Service mode. Yabai-only.
+-- Service mode.
 -- hyper - ; (0x29) enters mode and disables ALL Hammerspoon hotkeys
 -- managed via keybind.lua. Only the modal's return/escape work.
 -- Use to type into apps that conflict with bound chords.
 
 local kbd = require("modules.keybind")
-local yab = require("modules.yabai")
+local wm  = require("modules.wm")
 local cs  = require("modules.cheatsheet")
 
 local m = hs.hotkey.modal.new()
@@ -15,7 +15,7 @@ local MODE_KEYS = {
 
 local function enterMode()
   kbd.disableAll()
-  yab.setObiMode("service_mode", "red")
+  wm.setObiMode("service_mode", "red")
   cs.showMode("SERVICE MODE — keys disabled", MODE_KEYS, cs.accentRed)
   m:enter()
 end
@@ -23,7 +23,7 @@ end
 local function exitMode()
   m:exit()
   kbd.enableAll()
-  yab.setObiMode("", "main")
+  wm.setObiMode("", "main")
   cs.hideMode()
 end
 

@@ -127,37 +127,25 @@ SSH hosts get none.
 ```bash
 brew bundle --file=packages/Brewfile.personal
 ./scripts/set-iina-defaults.sh # set IINA as the default video player
-stow -t ~ -d stow macos-personal macos-yabai-scripts
-touch ~/.sip_disabled   # personal mac runs with SIP off + yabai SA loaded
+stow -t ~ -d stow macos-personal macos-obi-scripts
 ```
 
 `set-iina-defaults.sh` changes video file associations for the current user.
 Run it manually after installing IINA and duti; it does not run at shell startup.
 It also assigns `.ts` files to IINA, including TypeScript files with that extension.
 
-`macos-personal` ships the SA-enabled `~/.yabairc`. `macos-yabai-scripts`
-provides `~/.config/yabai/` helper scripts (shared with the work mac).
-`~/.sip_disabled` tells Hammerspoon to enable SA-only bindings (sticky,
-scratchpads).
-
-`macos-personal` also ships `~/Library/LaunchAgents/com.hmepas.simple-bar-server.plist`
-(simple-bar-server for the Übersicht simple-bar widget; expects a clone at
-`~/.config/yabai/simple-bar-server` and brew `node`). First time after stow:
-
-```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.hmepas.simple-bar-server.plist
-```
+Window management is obi-wm (bar + tiling WM, no yabai, SIP stays on): install it from the
+obi-wm repo with `scripts/deploy.sh`. `macos-obi-scripts` provides the hotkey helper scripts
+in `~/.config/obi/scripts/` (shared with the work mac); Hammerspoon calls obi directly.
 
 ### Work Mac (on top of base)
 
 ```bash
 brew bundle --file=packages/Brewfile.work
-stow -t ~ -d stow macos-work macos-yabai-scripts
+stow -t ~ -d stow macos-obi-scripts
 ```
 
-`macos-work` ships the no-SA `~/.yabairc` (works with SIP enabled).
-Do **not** create `~/.sip_disabled` here — Hammerspoon will then skip
-SA-only bindings that would otherwise no-op against the daemon.
+Same obi-wm setup as the personal Mac.
 
 ### Arch Linux (base, any host incl. SSH)
 
@@ -281,10 +269,10 @@ stow -n -v -t ~ -d stow shell   # dry-run, shows what will be symlinked
 | `stow/git/` | `.gitconfig`, global `git/ignore` |
 | `stow/bin-common/` | Cross-platform scripts, including the Pi-powered `btw` helper |
 | `stow/macos-common/` | Any Mac: macfeh, pgcli, neovide, mac-only bin scripts and Pi clipboard extension |
-| `stow/macos-personal/` | Personal Mac: SA-enabled `.yabairc`, yc, gemini, ass aliases |
-| `stow/macos-work/` | Work Mac: no-SA `.yabairc` (SIP-safe variant) |
-| `stow/macos-yabai-scripts/` | Yabai helper scripts → `~/.config/yabai/`. Stow on any yabai mac (personal + work) |
-| `stow/hammerspoon/` | Hammerspoon config — three modes (yabai+SA / yabai no-SA / no-yabai), see its README |
+| `stow/macos-personal/` | Personal Mac: yc, gemini, ass aliases |
+| `stow/macos-obi-scripts/` | obi-wm hotkey helper scripts → `~/.config/obi/scripts/`. Stow on any Mac with obi-wm |
+| `stow/macos-common/.config/skhd/applescripts/` | AppleScripts used by Hammerspoon (alt-d notifications, alt-i menu) |
+| `stow/hammerspoon/` | Hammerspoon config for obi-wm, see its README |
 | `stow/linux/` | Arch (coming later) |
 | `scripts/` | helper utilities |
 | `.gitleaks.toml` | secret scanner rules |

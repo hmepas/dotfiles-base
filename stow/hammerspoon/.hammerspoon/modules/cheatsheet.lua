@@ -1,8 +1,8 @@
 -- Hotkey cheatsheet overlay + which-key popups for modal modes.
 --
 -- The sheet is rendered from the keybind.lua registry, so it always
--- shows exactly the bindings active on this host (yabai/SA branches
--- register only what they actually bind).
+-- shows exactly the bindings that are active (modules register only
+-- what they actually bind).
 --
 -- hyper-/ toggles the sheet; esc, the same chord, or a click closes it.
 -- Modes call M.showMode(title, entries[, accent]) / M.hideMode().

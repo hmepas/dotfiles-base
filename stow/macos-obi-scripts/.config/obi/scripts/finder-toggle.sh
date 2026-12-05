@@ -3,26 +3,30 @@
 
 set -euo pipefail
 
+# obi-wm CLI (yabai-style -m commands). Hammerspoon passes OBI_BIN.
+OBI_BIN="${OBI_BIN:-/opt/homebrew/opt/obi/obi.app/Contents/MacOS/obi}"
+obi() { "$OBI_BIN" "$@"; }
+
 jqbin=$(command -v jq || true)
 [ -z "$jqbin" ] && { echo "jq not found. brew install jq"; exit 1; }
 
-# Текущий спейс
-CUR_SPACE=$(yabai -m query --spaces --space | jq -r '.index')
+# Текущий спейс: по лейблу (label:), а если лейбла нет, по индексу
+CUR_SPACE=$(obi -m query --spaces --space | jq -r 'if .label != "" then "label:" + .label else (.index | tostring) end')
 
 # Ищем окно Finder на текущем спейсе
 find_finder_on_space() {
-  yabai -m query --windows --space | jq -r '.[] | select(.app=="Finder") | .id' | sort | tail -n1
+  obi -m query --windows --space | jq -r '.[] | select(.app=="Finder") | .id' | sort | tail -n1
 }
 
 # Ищем последнее окно Finder везде
 find_finder_windows() {
-  yabai -m query --windows | jq -r '.[] | select(.app=="Finder") | .id' | sort | tail -n1
+  obi -m query --windows | jq -r '.[] | select(.app=="Finder") | .id' | sort | tail -n1
 }
 
 WIN_ID=$(find_finder_on_space || true)
 if [[ -n "${WIN_ID:-}" ]]; then
   #echo "found on current space $CUR_SPACE - space; WIN_ID: $WIN_ID";
-  yabai -m window --focus "$WIN_ID"
+  obi -m window --focus "$WIN_ID"
   exit 0
 fi
 
@@ -40,7 +44,7 @@ sleep 0.05 # otherwise it's not popped before the check in next block
 WIN_ID=$(find_finder_windows || true)
 if [[ -n "${WIN_ID:-}" ]]; then
   #echo "found on other space or newly created moving to current $CUR_SPACE - space and focusing. WIN_ID: $WIN_ID";
-  yabai -m window "$WIN_ID" --space $CUR_SPACE --focus
+  obi -m window "$WIN_ID" --space $CUR_SPACE --focus
   exit 0
 fi
 

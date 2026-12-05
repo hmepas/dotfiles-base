@@ -1,9 +1,8 @@
--- App-launch mode. Both hosts.
+-- App-launch mode.
 -- alt-a → mode → letter → app launches → mode exits.
 
-local cfg = require("config")
 local kbd = require("modules.keybind")
-local yab = require("modules.yabai")
+local wm  = require("modules.wm")
 local cs  = require("modules.cheatsheet")
 local calendarImage = require("modules.calendar_image")
 
@@ -20,14 +19,14 @@ do
 end
 
 local function enterMode()
-  yab.setObiMode("app_launch", "red")
+  wm.setObiMode("app_launch", "red")
   cs.showMode("APP LAUNCH", modeKeys)
   m:enter()
 end
 
 local function exitMode()
   m:exit()
-  yab.setObiMode("", "main")
+  wm.setObiMode("", "main")
   cs.hideMode()
 end
 
@@ -57,14 +56,10 @@ entry("m", "Yandex Music", function()
     { "-a", "/Applications/Яндекс Музыка.app/Contents/MacOS/Яндекс Музыка" }):start()
 end)
 
--- Terminal: yabai mac uses helper for placement; non-yabai opens Ghostty directly.
-if cfg.IS_YABAI then
-  entry("t", "Ghostty (new window)", function() yab.helper("new-ghostty-window.sh") end)
-else
-  entry("t", "Ghostty", function() hs.application.launchOrFocus("Ghostty") end)
-end
+-- Terminal: new Ghostty window on the space under the mouse.
+entry("t", "Ghostty (new window)", function() wm.helper("new-ghostty-window.sh") end)
 
--- Meetings: focus sV (no-op without yabai), then open the link.
+-- Meetings: focus space V, then open the link.
 -- Zoom links go straight to zoom.us via zoommtg:// (no browser hop);
 -- stream.wb.ru links open in a new Safari window.
 -- Returns false when the URL is not a recognised meeting link.
@@ -73,7 +68,7 @@ local function openMeeting(url)
   local isStream = url:match("^https://stream%.wb%.ru/room/") ~= nil
   if not host and not isStream then return false end
 
-  yab.cmd({ "space", "--focus", "sV" })
+  wm.cmd({ "space", "--focus", wm.label("V") })
   hs.timer.doAfter(0.3, function()
     if host then
       local pwd = url:match("[?&]pwd=([^&#]*)") or ""
