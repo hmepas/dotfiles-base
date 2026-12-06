@@ -16,7 +16,7 @@ kbd.bind({ "cmd", "shift" }, "w", function() end)
 -- AppleScript: close notifications
 kbd.bind(kbd.alt, "d", "Close notifications", function()
   hs.task.new("/usr/bin/osascript", nil,
-    { cfg.SKHD_SCRIPTS .. "/notifications.scpt" }):start()
+    { cfg.APPLESCRIPTS .. "/notifications.scpt" }):start()
 end)
 
 -- AppleScript: menu picker
@@ -35,7 +35,7 @@ local function menuPicker()
   movePointer(topEdge())
   hs.timer.doAfter(0.3, function()
     hs.task.new("/usr/bin/osascript", function() movePointer(pos) end,
-      { cfg.SKHD_SCRIPTS .. "/menu.scpt" }):start()
+      { cfg.APPLESCRIPTS .. "/menu.scpt" }):start()
   end)
 end
 
@@ -60,5 +60,5 @@ kbd.bind(kbd.alt, "i", "Menu picker", menuPicker)
 -- AppleScript: toggle menu autohide
 kbd.bind({ "shift", "alt" }, "i", "Toggle menu autohide", function()
   hs.task.new("/usr/bin/osascript", nil,
-    { cfg.SKHD_SCRIPTS .. "/toggle_menu_autohide.scpt" }):start()
+    { cfg.APPLESCRIPTS .. "/toggle_menu_autohide.scpt" }):start()
 end)

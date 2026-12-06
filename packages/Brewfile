@@ -40,6 +40,12 @@ tap "hmepas/resume"
 brew "hmepas/throt/throt"
 brew "hmepas/resume/resume"
 
+# ===== Window manager =====
+# obi-wm: status bar, tiling WM and active-window border in one app, SIP stays on.
+# Third-party tap must be trusted first: brew trust --tap hmepas/formulae
+tap "hmepas/formulae"
+brew "hmepas/formulae/obi"
+
 # ===== Base dev tools =====
 brew "cmake"
 brew "go"
@@ -74,6 +80,7 @@ brew "dive"
 # ===== Other utilities =====
 brew "cloc"
 brew "fastfetch"
+brew "jq" # used by obi helper scripts
 brew "markdownlint-cli"
 brew "p7zip"
 brew "parallel"

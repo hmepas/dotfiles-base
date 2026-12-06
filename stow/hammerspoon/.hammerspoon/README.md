@@ -8,21 +8,21 @@ stow -t ~ -d stow hammerspoon
 Window management is obi-wm (bar + tiling WM in one app, no yabai, SIP on). Hotkeys call its
 CLI directly: `/opt/homebrew/opt/obi/obi.app/Contents/MacOS/obi -m <yabai-style command>`. Spaces are
 addressed by label as `label:<name>` (labels `1`..`9`, `C`, `M`, `V`, `T`, `G`, `B`, `16`;
-a bare number would be a Mission Control index). The hotkey helper scripts come from the
-`macos-obi-scripts` stow package (`~/.config/obi/scripts`).
+a bare number would be a Mission Control index). The hotkey helper scripts and obi config come from
+the `macos-obi` stow package (`~/.config/obi/scripts`, `~/.config/obi/config.toml`).
 
 # Setup
 1. Open Hammerspoon - grant Accessibility access.
 2. Menu Hammerspoon -> Install Command Line Tool (provides the `hs` CLI).
 3. Menu Hammerspoon -> Preferences -> Launch on Login [check].
-4. obi-wm installed (`scripts/deploy.sh` in the obi-wm repo) with Accessibility granted.
+4. obi-wm installed (see the main README, "Any Mac") with Accessibility granted.
 
 # Modules
 
 | File                             | Description                              |
 |----------------------------------|------------------------------------------|
 | `init.lua`                       | main                                     |
-| `config.lua`                     | paths (obi binary, helper scripts, mode badge file) |
+| `config.lua`                     | paths (obi binary, helper scripts, AppleScripts, mode badge file) |
 | `modules/keybind.lua`            | `hs.hotkey.bind` wrapper + disableAll    |
 | `modules/wm.lua`                 | obi-wm calls, fallback chains, helper scripts, mode badge |
 | `modules/system.lua`             | block cmd-h/m, AppleScripts (alt-d/i)    |
@@ -36,6 +36,7 @@ a bare number would be a Mission Control index). The hotkey helper scripts come 
 | `modules/modes/app_launch.lua`   | alt-a → ...                              |
 | `modules/modes/service.lua`      | hyper-`;` mode (all keys off)            |
 | `modules/media_keys.lua`         | hyper+Fxx → media keys (opt-in, not loaded) |
+| `applescripts/`                  | notifications / menu / menu autohide, run by `system.lua` |
 
 # Update
 `git pull + hs -c 'hs.reload()'`

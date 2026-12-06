@@ -25,7 +25,8 @@ brew install stow gitleaks git
 git clone https://github.com/hmepas/dotfiles-base.git
 cd dotfiles-base
 
-# 3. Packages
+# 3. Packages (Mac: the obi tap must be trusted before bundle)
+brew tap hmepas/formulae && brew trust --tap hmepas/formulae
 brew bundle --file=packages/Brewfile
 
 # 4. Base symlinking
@@ -107,7 +108,30 @@ name only, so the bold face has to exist as its own family. Generate it once per
 ```bash
 defaults write -g NSWindowShouldDragOnGesture -bool true # to move windows with ctrl-cmd
 stow --no-folding -t ~ -d stow macos-common
+stow -t ~ -d stow hammerspoon macos-obi
 ```
+
+Window management is obi-wm (bar + tiling WM, no yabai, SIP stays on), same setup on
+personal and work Macs. `brew bundle` installs it from the trusted `hmepas/formulae` tap
+(base step 3).
+`macos-obi` provides `~/.config/obi/config.toml` and the hotkey helper scripts in
+`~/.config/obi/scripts/`; Hammerspoon calls the obi binary directly (no `yabai` symlink needed).
+
+```bash
+brew services start obi
+```
+
+- grant Accessibility to `obi.app` (and Location, for the wifi widget name);
+- System Settings → Desktop & Dock → "Displays have separate Spaces" on;
+- menu bar set to auto-hide (obi draws in the strip it leaves free);
+- Hammerspoon setup: [its README](stow/hammerspoon/.hammerspoon/README.md).
+
+Existing Macs after the `macos-obi-scripts` → `macos-obi` rename:
+`stow -D -t ~ -d stow macos-obi-scripts` before pulling (or `rm ~/.config/obi/scripts`
+after), back up a local `~/.config/obi/config.toml` and remove it, then
+`stow -t ~ -d stow macos-obi`.
+AppleScripts moved from `macos-common` (`~/.config/skhd/applescripts`) to `hammerspoon`:
+`rm -r ~/.config/skhd` (only stow links there) and re-stow `macos-common`.
 
 `macos-common` also installs Pi's `mac-paste-image.ts`. If you already have a
 local copy, see [Pi migration](docs/pi.md#установка-и-обновление) before stowing.
@@ -127,25 +151,18 @@ SSH hosts get none.
 ```bash
 brew bundle --file=packages/Brewfile.personal
 ./scripts/set-iina-defaults.sh # set IINA as the default video player
-stow -t ~ -d stow macos-personal macos-obi-scripts
+stow -t ~ -d stow macos-personal
 ```
 
 `set-iina-defaults.sh` changes video file associations for the current user.
 Run it manually after installing IINA and duti; it does not run at shell startup.
 It also assigns `.ts` files to IINA, including TypeScript files with that extension.
 
-Window management is obi-wm (bar + tiling WM, no yabai, SIP stays on): install it from the
-obi-wm repo with `scripts/deploy.sh`. `macos-obi-scripts` provides the hotkey helper scripts
-in `~/.config/obi/scripts/` (shared with the work mac); Hammerspoon calls obi directly.
-
 ### Work Mac (on top of base)
 
 ```bash
 brew bundle --file=packages/Brewfile.work
-stow -t ~ -d stow macos-obi-scripts
 ```
-
-Same obi-wm setup as the personal Mac.
 
 ### Arch Linux (base, any host incl. SSH)
 
@@ -270,9 +287,8 @@ stow -n -v -t ~ -d stow shell   # dry-run, shows what will be symlinked
 | `stow/bin-common/` | Cross-platform scripts, including the Pi-powered `btw` helper |
 | `stow/macos-common/` | Any Mac: macfeh, pgcli, neovide, mac-only bin scripts and Pi clipboard extension |
 | `stow/macos-personal/` | Personal Mac: yc, gemini, ass aliases |
-| `stow/macos-obi-scripts/` | obi-wm hotkey helper scripts → `~/.config/obi/scripts/`. Stow on any Mac with obi-wm |
-| `stow/macos-common/.config/skhd/applescripts/` | AppleScripts used by Hammerspoon (alt-d notifications, alt-i menu) |
-| `stow/hammerspoon/` | Hammerspoon config for obi-wm, see its README |
+| `stow/macos-obi/` | obi-wm config and hotkey helper scripts → `~/.config/obi/`. Any Mac |
+| `stow/hammerspoon/` | Hammerspoon config for obi-wm and its AppleScripts (alt-d notifications, alt-i menu), see its README |
 | `stow/linux/` | Arch (coming later) |
 | `scripts/` | helper utilities |
 | `.gitleaks.toml` | secret scanner rules |

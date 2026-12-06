@@ -18,11 +18,6 @@ brew "daipeihust/tap/im-select"
 brew "anomalyco/tap/opencode"
 #brew "minio/stable/mc"
 
-# ===== Window manager =====
-# obi-wm: status bar, tiling WM and active-window border in one app, SIP stays on.
-# Not in brew; built from its repo (self-signed "obi Code Signing" cert in login keychain):
-#   cd ~/projects/obi-wm/obi && scripts/deploy.sh
-
 # ===== Network / tunnels =====
 brew "frpc"
 brew "dnsmasq"
