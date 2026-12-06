@@ -57,7 +57,7 @@ application state stays outside this repository:
 ```bash
 stow --no-folding -t ~ -d stow claude pi
 ./scripts/setup-agent-skills.sh
-for ext in ask-user background-terminals file-search subagents; do
+for ext in ask-user background-terminals file-search subagents keenable; do
   npm --prefix "stow/pi/.pi/agent/extensions/$ext" ci --omit=dev --ignore-scripts || break
 done
 ```
