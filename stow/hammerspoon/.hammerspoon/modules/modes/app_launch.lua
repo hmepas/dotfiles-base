@@ -47,7 +47,12 @@ entry("r", "OBS", function() hs.application.launchOrFocus("OBS") end)
 entry("c", "Calendar", function() hs.application.launchOrFocus("Calendar") end)
 entry("q", "Calendar image", calendarImage.togglePersistent)
 entry("s", "Safari (new window)", function()
-  hs.osascript.applescript('tell application "Safari" to make new document')
+  hs.osascript.applescript(
+    'tell application "Safari"\n'
+    .. '  make new document\n'
+    .. '  activate\n' -- after: activate first jumps to a space with an existing Safari window
+    .. 'end tell'
+  )
 end)
 
 -- Yandex Music — name has Cyrillic, easier via shell.
