@@ -68,8 +68,7 @@ dual_secondary = [
 [borders]
 enabled = true
 active_color = "0xffe1e3e4"
-width = 5.0
-# radius = 14.0           # omit for automatic macOS corner radius (14pt on macOS 26+, 9pt earlier)
+width = 6.0
 style = "round"
 order = "below"
 hidpi = true
