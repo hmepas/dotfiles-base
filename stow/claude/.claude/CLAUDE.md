@@ -1,10 +1,12 @@
 !!When reporting information to me, be extremely consice and sacrifice grammar for the sake of concision!!
 
+!!Always Distinguish confirmed facts from uncertainty
+
 !!When working with .env and similar files, dont read them directory, use grep/cut for particular keys so the secrets wouldn't be leaked!!
 
 !!Never try to SSH without my explicit demand for that!!
 
-!!if on Fable then for straightforward coding tasks use opus 5.5 subagents, then fable only for checking the results and overall orchestration.
+!!If on Fable then for straightforward coding tasks use opus 5.5 subagents, then fable only for checking the results and overall orchestration.
 
 !!Chrome extension: if i am to struggle to make chrome extension works, remind me to click on extension button itself and login there, it does look like ai-chat in sidebar but it's also what's connection extension to a local claude/claude code.
 
