@@ -109,6 +109,7 @@ name only, so the bold face has to exist as its own family. Generate it once per
 defaults write -g NSWindowShouldDragOnGesture -bool true # to move windows with ctrl-cmd
 stow --no-folding -t ~ -d stow macos-common
 stow -t ~ -d stow hammerspoon macos-obi
+./scripts/install-macos-tools.sh # build /Applications/NvimOpen.app and ~/bin/pih
 ```
 
 Window management is obi-wm (bar + tiling WM, no yabai, SIP stays on), same setup on
@@ -290,6 +291,7 @@ stow -n -v -t ~ -d stow shell   # dry-run, shows what will be symlinked
 | `stow/macos-obi/` | obi-wm config and hotkey helper scripts → `~/.config/obi/`. Any Mac |
 | `stow/hammerspoon/` | Hammerspoon config for obi-wm and its AppleScripts (alt-d notifications, alt-i menu), see its README |
 | `stow/linux/` | Arch (coming later) |
+| `tools/macos/` | Compiled macOS Swift tools (`NvimOpen.app`, `pih`), installed via `scripts/install-macos-tools.sh` |
 | `scripts/` | helper utilities |
 | `.gitleaks.toml` | secret scanner rules |
 | `.pre-commit-config.yaml` | pre-commit hooks |
