@@ -21,6 +21,10 @@ swiftc -O -sdk "$(xcrun --show-sdk-path)" \
 codesign --force --deep --sign - "$app"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$app"
 
+# to open .md files in nvim inside Ghossty run this
 if command -v duti >/dev/null 2>&1; then
   duti -s local.nvimopen .md all
 fi
+
+# Or use Zed as an GUI alternative
+# duti -s dev.zed.Zed .md all
