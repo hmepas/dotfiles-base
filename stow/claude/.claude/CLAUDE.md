@@ -10,6 +10,7 @@
 
 !!Chrome extension: if i am to struggle to make chrome extension works, remind me to click on extension button itself and login there, it does look like ai-chat in sidebar but it's also what's connection extension to a local claude/claude code.
 
+
 # Global preferences when working on code
 
 
@@ -38,6 +39,9 @@ Instead:
 Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+
+## 0. Comments in code
+!! Comments in code. Only write _my_, the user, decisions which led to current achitecture in comments inside codebase.  My WHYs, not yours WHYs.
 
 ## 1. Think Before Coding
 
