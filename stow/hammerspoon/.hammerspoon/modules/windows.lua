@@ -100,9 +100,9 @@ kbd.bind(alt, "j", function()
   )
 end)
 
+-- alt - n / p: moved to Karabiner (send_user_command to obi), so other apps
+-- can't intercept them. Cheatsheet entry only.
 kbd.register(alt, "n / p", "Cycle space windows")
-kbd.bind(alt, "n", function() wm.cmd({ "window", "--focus", "next" }) end)
-kbd.bind(alt, "p", function() wm.cmd({ "window", "--focus", "prev" }) end)
 
 -- Warp (move into split)
 kbd.register(alt_shift, "h j k l", "Warp window into split")

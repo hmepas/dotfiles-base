@@ -10,26 +10,30 @@ local function launch(app)
   return function() hs.application.launchOrFocus(app) end
 end
 
+-- Focus the app's existing window through obi (it switches to the window's
+-- space first); launchOrFocus only when there is no window.
 -- Bitwarden: launchOrFocus sends a reopen event, on which Bitwarden
 -- re-applies its saved window bounds. Those go stale while the window is
--- tiled, so the window jumps to another display. Focus the existing window
--- through obi instead (it switches to the window's space first);
--- launchOrFocus only when there is no window.
-local function focusBitwarden()
-  -- by bundle ID: hs.application.get(name) falls back to window-title matches
-  local app = hs.application.applicationsForBundleID("com.bitwarden.desktop")[1]
-  local win = app and app:mainWindow()
-  if not win then
-    hs.application.launchOrFocus("Bitwarden")
-    return
+-- tiled, so the window jumps to another display.
+-- Obsidian: launchOrFocus sometimes activates the app without ordering its
+-- window front, so the Dock never switches to its space.
+local function focusApp(bundleID, name)
+  return function()
+    -- by bundle ID: hs.application.get(name) falls back to window-title matches
+    local app = hs.application.applicationsForBundleID(bundleID)[1]
+    local win = app and app:mainWindow()
+    if not win then
+      hs.application.launchOrFocus(name)
+      return
+    end
+    wm.cmd({ "window", "--focus", tostring(win:id()) })
   end
-  wm.cmd({ "window", "--focus", tostring(win:id()) })
 end
 
 kbd.setGroup("Apps")
 
-kbd.bind(alt, "o", "Obsidian", launch("Obsidian"))
-kbd.bind(alt, "w", "Bitwarden", focusBitwarden)
+kbd.bind(alt, "o", "Obsidian", focusApp("md.obsidian", "Obsidian"))
+kbd.bind(alt, "w", "Bitwarden", focusApp("com.bitwarden.desktop", "Bitwarden"))
 kbd.bind(alt, "s", "Safari", launch("Safari"))
 
 -- alt - r: Obsidian DAR + ctrl+d (today's daily note shortcut).

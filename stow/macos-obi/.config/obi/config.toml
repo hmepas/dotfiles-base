@@ -300,3 +300,7 @@ label = "safari_startup"
 app = '^Safari$'
 space = "^B"
 one_shot = true
+
+[karabiner]
+# Karabiner-Elements send_user_command; rules use endpoint "/tmp/obi-karabiner_$USER.socket".
+enabled = true
