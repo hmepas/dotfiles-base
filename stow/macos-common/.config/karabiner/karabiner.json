@@ -190,6 +190,66 @@
                         ]
                     },
                     {
+                        "description": "obi: alt-h/j/k/l focus window, or the display on that side",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "h", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--focus-or-display", "west"] } }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "j", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--focus-or-display", "south"] } }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "k", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--focus-or-display", "north"] } }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "l", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--focus-or-display", "east"] } }]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "obi: hyper-h/j/k/l move window (swap tiled, shift floating)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "h", "modifiers": { "mandatory": ["command", "control", "option", "shift"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--move", "west"] } }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "j", "modifiers": { "mandatory": ["command", "control", "option", "shift"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--move", "south"] } }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "k", "modifiers": { "mandatory": ["command", "control", "option", "shift"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--move", "north"] } }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "l", "modifiers": { "mandatory": ["command", "control", "option", "shift"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["window", "--move", "east"] } }]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "obi: alt-, rotate a bsp space, or switch the space to bsp",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "comma", "modifiers": { "mandatory": ["option"], "optional": ["caps_lock"] } },
+                                "to": [{ "send_user_command": { "endpoint": "/tmp/obi-karabiner_hmepas.socket", "payload": ["space", "--rotate-or-bsp", "90"] } }]
+                            }
+                        ]
+                    },
+                    {
                         "description": "Ctrl+A/B/C/D/E/F/H/K/L/N/P/R/T/U/V/W/Z use Latin keys in Russian layout",
                         "manipulators": [
                             {

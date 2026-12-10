@@ -1,8 +1,7 @@
 -- obi-wm command helpers.
 --
 -- All calls run the obi binary directly (full path, no shell) with yabai-style
--- `-m` arguments. Fallback chains (`||` from skhd days) are reproduced via
--- `tryCmd`: consecutive runs guarded by the exit code in a Lua callback.
+-- `-m` arguments.
 -- Spaces are addressed by label as `label:<name>` (a bare number is an index).
 
 local cfg = require("config")
@@ -30,18 +29,6 @@ function M.label(name) return "label:" .. name end
 -- Run one command async.
 function M.cmd(list)
   hs.task.new(cfg.OBI_BIN, nil, args(list)):start()
-end
-
--- Try commands in order until one exits with code 0.
-function M.tryCmd(...)
-  local chains = { ... }
-  local function tryNext(i)
-    if i > #chains then return end
-    hs.task.new(cfg.OBI_BIN, function(exitCode)
-      if exitCode ~= 0 then tryNext(i + 1) end
-    end, args(chains[i])):start()
-  end
-  tryNext(1)
 end
 
 -- Run commands strictly in order, regardless of exit codes.

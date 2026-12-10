@@ -24,7 +24,7 @@ the `macos-obi` stow package (`~/.config/obi/scripts`, `~/.config/obi/config.tom
 | `init.lua`                       | main                                     |
 | `config.lua`                     | paths (obi binary, helper scripts, AppleScripts, mode badge file) |
 | `modules/keybind.lua`            | `hs.hotkey.bind` wrapper + disableAll    |
-| `modules/wm.lua`                 | obi-wm calls, fallback chains, helper scripts, mode badge |
+| `modules/wm.lua`                 | obi-wm calls, helper scripts, mode badge |
 | `modules/system.lua`             | block cmd-h/m, AppleScripts (alt-d/i)    |
 | `modules/secure_input_watch.lua` | alert while Secure Input blocks hotkeys  |
 | `modules/input_sources.lua`      | cmd-space EN/RU, ctrl-cmd-c Chinese      |
