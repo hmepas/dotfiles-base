@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# Waybar module: Magic Trackpad battery, shown only when low.
+# Chosen: poll the device via hidraw ourselves, since over Bluetooth the kernel
+# leaves sysfs at capacity=0/Unknown (needs 70-magic-trackpad-hidraw.rules).
+import array
+import fcntl
+import glob
+import json
+import os
+
+BATTERY_REPORT_ID = 0x90
+CHARGING_BIT = 0x02
+WARN, CRIT = 25, 10
+
+
+def from_sysfs():
+    for d in glob.glob("/sys/class/power_supply/hid-*"):
+        try:
+            if "Magic Trackpad" not in open(f"{d}/model_name").read():
+                continue
+            status = open(f"{d}/status").read().strip()
+            if status == "Unknown":
+                return None
+            return int(open(f"{d}/capacity").read()), status == "Charging"
+        except OSError:
+            continue
+    return None
+
+
+def find_hidraw():
+    for d in glob.glob("/sys/class/hidraw/hidraw*"):
+        try:
+            uevent = open(f"{d}/device/uevent").read()
+        except OSError:
+            continue
+        if "Magic Trackpad" in uevent and "HID_ID=0005:" in uevent:
+            return "/dev/" + os.path.basename(d)
+    return None
+
+
+def from_hidraw(dev):
+    size = 3
+    hidiocginput = (3 << 30) | (size << 16) | (ord("H") << 8) | 0x0A
+    buf = array.array("B", [BATTERY_REPORT_ID] + [0] * (size - 1))
+    fd = os.open(dev, os.O_RDWR)
+    try:
+        fcntl.ioctl(fd, hidiocginput, buf, True)
+    finally:
+        os.close(fd)
+    return buf[2], bool(buf[1] & CHARGING_BIT)
+
+
+def main():
+    out = {"text": ""}
+    reading = from_sysfs()
+    if reading is None:
+        dev = find_hidraw()
+        if dev is None:
+            print(json.dumps(out))
+            return
+        try:
+            reading = from_hidraw(dev)
+        except OSError as e:
+            out = {"text": "󰟸 ?", "tooltip": f"Magic Trackpad: не прочитать батарею ({dev}: {e.strerror})", "class": "warning"}
+            print(json.dumps(out, ensure_ascii=False))
+            return
+    cap, charging = reading
+    if not charging and cap < WARN:
+        out = {
+            "text": f"󰟸 󰂃 {cap}%",
+            "tooltip": f"Magic Trackpad: {cap}% — пора поставить на зарядку",
+            "class": "critical" if cap < CRIT else "warning",
+        }
+    print(json.dumps(out, ensure_ascii=False))
+
+
+main()
