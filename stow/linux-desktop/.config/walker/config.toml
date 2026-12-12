@@ -13,11 +13,15 @@ default = ["desktopapplications", "clipboard"]
 # Калькулятор по префиксу "="
 [[providers.prefixes]]
 prefix = "="
-provider = "calculator"
+provider = "calc"
 
 [[providers.prefixes]]
 prefix = "g "
 provider = "websearch"
+
+[[providers.prefixes]]
+prefix = "y "
+provider = "menus:web-youtube"
 
 # Сниппеты по префиксу "s "
 [[providers.prefixes]]
@@ -32,3 +36,16 @@ provider = "clipboard"
 [[providers.prefixes]]
 prefix = "bw " # или любой удобный
 provider = "bitwarden"
+
+# Запуск агента в ghostty: "cc <промпт>", "pi <промпт>", "agy <промпт>"
+[[providers.prefixes]]
+prefix = "cc "
+provider = "menus:agent-cc"
+
+[[providers.prefixes]]
+prefix = "pi "
+provider = "menus:agent-pi"
+
+[[providers.prefixes]]
+prefix = "agy "
+provider = "menus:agent-agy"

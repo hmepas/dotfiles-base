@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Usage: agent-launch <cc|pi|agy> [prompt]
+# Opens the agent with the prompt in a new ghostty window on the current workspace.
+set -euo pipefail
+
+agent=$1
+prompt=${2-}
+
+case $agent in
+  cc)  cmd=claude ;;
+  pi)  cmd=pi ;;
+  agy) cmd='agy -i' ;;
+  *)   notify-send agent-launch "Unknown agent: $agent"; exit 1 ;;
+esac
+
+dir=$HOME/tmp/btw
+mkdir -p "$dir"
+
+# Interactive zsh so the user's aliases apply; the window falls back to a shell when the agent exits.
+AGENT_PROMPT=$prompt exec systemd-run --user --scope --quiet --collect \
+  ghostty --gtk-single-instance=false --working-directory="$dir" \
+  -e zsh -ic "p=\$AGENT_PROMPT; unset AGENT_PROMPT; $cmd \"\$p\"; exec zsh"
