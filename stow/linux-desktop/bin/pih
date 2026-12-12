@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# pih: press Ctrl-V to save clipboard image into cwd.
+set -euo pipefail
+
+old=$(stty -g)
+trap 'stty "$old"' EXIT
+stty -echo -icanon -iexten min 1
+
+echo "Ctrl-V to paste image, any other key to quit"
+IFS= read -rsn1 key
+[[ $key == $'\x16' ]] || exit 0
+
+type=$(wl-paste --list-types | grep -m1 '^image/') || { echo "no image in clipboard" >&2; exit 1; }
+ext=${type#image/}; ext=${ext%%+*}; [[ $ext == jpeg ]] && ext=jpg
+f="clip-$(date +%Y%m%d-%H%M%S).$ext"
+wl-paste --type "$type" > "$f"
+echo "$f"
