@@ -1,7 +1,6 @@
 # Local Hyprland context
 
-- Main config: `hyprland.lua` (Hyprland 0.56+). The old `hyprland.conf` is kept as a fallback.
-- The first switch from `hyprland.conf` to `hyprland.lua` needs a session restart: a plain `hyprctl reload` does not change the type of the already created config manager.
+- Main config: `hyprland.lua` (Hyprland 0.56+).
 - Main monitor: `HDMI-A-1`, `3840x2160@160`, scale `1.25`, position `1080x96`.
 - Secondary Dell (serial `9TG463BF2MUL`): on the left, `1920x1080@60`, portrait rotated clockwise (`transform = 1`; `3` is counter-clockwise).
 - The Dell's name (`DP-*`) changes between boots, so Hyprland matches it via `desc:`. The `scripts/configure_secondary.sh` script assigns it a black wallpaper dynamically.

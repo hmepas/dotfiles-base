@@ -1,9 +1,6 @@
 -- Hyprland Lua config, migrated from hyprland.conf (hyprlang) on 2026-07-31.
 -- hyprlang is deprecated since 0.55 and will be dropped ~1-2 releases after it.
 -- Reference: /usr/share/hypr/stubs/hl.meta.lua and https://wiki.hypr.land/Configuring/Start/
---
--- The old hyprland.conf is kept next to this file as a fallback: Hyprland prefers
--- hyprland.lua when it exists, so renaming this file reverts to the legacy config.
 
 ------------------
 ---- MONITORS ----
@@ -377,7 +374,7 @@ hl.config({
         sensitivity    = 0,
         accel_profile  = "flat",
 
-        -- Must stay false so per-device `accel_profile = "adaptive"` works on the Magic Trackpad.
+        -- Must stay false so the per-device custom `accel_profile` works on the Magic Trackpad.
         -- Global `accel_profile = "flat"` + `sensitivity = 0` already gives the mouse 1:1 unaccelerated input.
         force_no_accel = false,
     },
@@ -393,12 +390,26 @@ hl.config({
 })
 
 -- Apple Magic Trackpad (Bluetooth uses the first name; USB-C exposes both interfaces).
--- Adaptive acceleration + lower sensitivity here only, leaving the Logitech G500s flat at 0.
+-- macOS-like custom curve here only, leaving the Logitech G500s flat at 0.
+-- Adaptive (flat ~16 px/mm over 10-130 mm/s) made small targets, caret placement and text
+-- selection on the 4K@1.25 monitor hard; this curve halves slow-speed gain and throws a bit faster.
+-- Gain g(v) = 8 + 0.02846 * v^1.25 px per mm of finger travel at finger speed v mm/s
+-- (~9 px/mm at 20 mm/s, 17 at 100, 44 at 300). libinput's custom profile works in raw device
+-- units/ms: the trackpad reports 47 units/mm, so points are sampled every 10 mm/s (step 0.47).
+-- scroll_points keeps two-finger scroll identical to adaptive (0.9 * 0.2968 * 1000dpi / 47 units/mm).
+local trackpad_accel = { "custom 0.4700" }
+for i = 0, 63 do
+    local v = i * 10
+    trackpad_accel[#trackpad_accel + 1] = string.format("%.3f", (8 + 0.02846 * v ^ 1.25) * v / 1000)
+end
+trackpad_accel = table.concat(trackpad_accel, " ")
+
 for _, name in ipairs({ "apple-inc.-magic-trackpad", "apple-inc.-magic-trackpad-1" }) do
     hl.device({
         name          = name,
-        accel_profile = "adaptive",
-        sensitivity   = 0.2,
+        accel_profile = trackpad_accel,
+        scroll_points = "1 0 0.2238",
+        sensitivity   = 0,
     })
 end
 
