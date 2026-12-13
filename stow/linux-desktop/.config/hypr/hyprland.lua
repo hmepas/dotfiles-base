@@ -436,7 +436,8 @@ end
 bind(mainMod .. " + Q", "Окна", "Закрыть активное окно", hl.dsp.window.close())
 -- This session is managed by UWSM; stopping it through UWSM gives systemd an
 -- ordered shutdown instead of pulling Hyprland out from under its clients.
-bind(mainMod .. " + M", "Система", "Завершить сеанс Hyprland", hl.dsp.exec_cmd("uwsm stop"))
+-- removed not to be accidentally pressed
+-- bind(mainMod .. " + M", "Система", "Завершить сеанс Hyprland", hl.dsp.exec_cmd("uwsm stop"))
 bind(mainMod .. " + E", "Приложения", "Открыть Yazi", hl.dsp.exec_cmd("ghostty --gtk-single-instance=false --class=\"com.mitchellh.ghostty.yazifloat\" -e " .. fileManager))
 bind(mainMod .. " + R", "Приложения", "Меню приложений", hl.dsp.exec_cmd(menu))
 bind(moveMod .. " + P", "Окна", "Переключить псевдотайлинг", hl.dsp.window.pseudo())
