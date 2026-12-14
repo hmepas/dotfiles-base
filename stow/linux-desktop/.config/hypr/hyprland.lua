@@ -390,25 +390,36 @@ hl.config({
 })
 
 -- Apple Magic Trackpad (Bluetooth uses the first name; USB-C exposes both interfaces).
--- macOS-like custom curve here only, leaving the Logitech G500s flat at 0.
--- Adaptive (flat ~16 px/mm over 10-130 mm/s) made small targets, caret placement and text
--- selection on the 4K@1.25 monitor hard; this curve halves slow-speed gain and throws a bit faster.
--- Gain g(v) = 8 + 0.02846 * v^1.25 px per mm of finger travel at finger speed v mm/s
--- (~9 px/mm at 20 mm/s, 17 at 100, 44 at 300). libinput's custom profile works in raw device
--- units/ms: the trackpad reports 47 units/mm, so points are sampled every 10 mm/s (step 0.47).
--- scroll_points keeps two-finger scroll identical to adaptive (0.9 * 0.2968 * 1000dpi / 47 units/mm).
-local trackpad_accel = { "custom 0.4700" }
-for i = 0, 63 do
-    local v = i * 10
-    trackpad_accel[#trackpad_accel + 1] = string.format("%.3f", (8 + 0.02846 * v ^ 1.25) * v / 1000)
+-- Match the MacBook's built-in trackpad on the same 32M2V. Keep the G500s flat.
+-- IOHIDParametricAcceleration, index 1.0, coefficients from `hidutil dump services`.
+local function mac_trackpad_profile()
+    -- One sample per Mac HID count at the measured median report interval.
+    -- libinput normalizes both Magic Trackpad axes to 47 units/mm before acceleration.
+    local interval_ms, cpi = 8.197, 400
+    local step = 47 * 25.4 / cpi / interval_ms
+    local display_ratio = 3072 / 3008 -- logical widths: Hyprland at 1.25, macOS
+    local a, b, c = 60293 / 65536, (75366 / 65536) ^ 2, (11796 / 65536) ^ 3
+    local function polynomial(x) return x * (a + x * (b + x * c)) end
+    local t = 7
+    local slope = a + 2 * b * t + 3 * c * t ^ 2
+    local points = { string.format("custom %.8f", step) }
+    -- Apple's reference rate is 67 Hz and its cursor scale is 96/67. libinput
+    -- extrapolates the last two of 64 points along the tangent, matching Apple
+    -- until x=16 (~740 mm/s). Faster flicks omit the square-root roll-off.
+    for i = 0, 63 do
+        local x = i * 67 / cpi
+        local y = x <= t and polynomial(x) or polynomial(t) + slope * (x - t)
+        points[#points + 1] = string.format("%.8f", y * (96 / 67) * display_ratio / interval_ms)
+    end
+    return table.concat(points, " ")
 end
-trackpad_accel = table.concat(trackpad_accel, " ")
+local trackpad_accel = mac_trackpad_profile()
 
 for _, name in ipairs({ "apple-inc.-magic-trackpad", "apple-inc.-magic-trackpad-1" }) do
     hl.device({
         name          = name,
         accel_profile = trackpad_accel,
-        scroll_points = "1 0 0.2238",
+        scroll_points = "1 0 0.2238", -- preserve adaptive two-finger scrolling
         sensitivity   = 0,
     })
 end
