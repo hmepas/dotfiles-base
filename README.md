@@ -63,8 +63,10 @@ for ext in ask-user background-terminals file-search subagents keenable; do
 done
 ```
 
-Pi gets `ask-user`, `background-terminals`, `file-search`, `subagents`, and the
-`/coding` prompt. The zk skill uses `~/zk`.
+Pi gets `ask-user`, `background-terminals`, `file-search`, `subagents`, and
+prompt templates (`/coding`, `/nc`, `/wt`, `/ocr`, `/rnd`). In the editor,
+template names at the start of a line expand on send. Use `Alt+E` to preview
+and edit them first. The zk skill uses `~/zk`.
 Existing installations: compare and back up conflicting files before stowing.
 See [Pi setup and current settings](docs/pi.md) for migration and the remaining
 Mac/Linux differences.
@@ -277,7 +279,7 @@ stow -n -v -t ~ -d stow shell   # dry-run, shows what will be symlinked
 | `packages/Brewfile.work` | Work Mac |
 | `packages/arch/` | Arch Linux — pacman + paru |
 | `stow/claude/` | Shared Claude instructions, any agent host |
-| `stow/pi/` | Shared Pi extensions (incl. optional Keenable search/fetch) and `/coding` prompt, same hosts as Claude |
+| `stow/pi/` | Shared Pi extensions (incl. optional Keenable search/fetch) and prompt templates, same hosts as Claude |
 | `stow/agent-skills/` | Personal zk and xlsx skills shared by agents |
 | `docs/pi.md` | Pi setup, Mac settings snapshot, remaining Linux convergence |
 | `stow/shell/` | `.zshrc`, `.profile`, common zsh modules |
