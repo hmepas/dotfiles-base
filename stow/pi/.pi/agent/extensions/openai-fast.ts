@@ -8,7 +8,7 @@ function supportsFast(model: ExtensionContext["model"]) {
 }
 
 export default function (pi: ExtensionAPI) {
-	let enabled = true;
+	let enabled = false;
 
 	function updateStatus(ctx: ExtensionContext, model = ctx.model) {
 		if (!ctx.hasUI) return;
@@ -17,7 +17,7 @@ export default function (pi: ExtensionAPI) {
 	}
 
 	pi.on("session_start", (_event, ctx) => {
-		enabled = true;
+		enabled = false;
 		for (const entry of ctx.sessionManager.getEntries()) {
 			if (entry.type === "custom" && entry.customType === key && typeof entry.data?.enabled === "boolean") {
 				enabled = entry.data.enabled;
