@@ -1,5 +1,11 @@
 /** All model-facing strings for the subagents tools. */
 
+/** Shared by the tool handler and its prompt; neither field is a constraint. */
+export const PI_OPENAI_CODEX_DEFAULTS = {
+  model: "openai-codex/gpt-6.3-astra",
+  reasoningEffort: "medium",
+} as const;
+
 /** Describes subagent_spawn, including harnesses and the fixed concurrency cap. */
 export const SUBAGENT_SPAWN_TOOL_DESCRIPTION =
   "Spawn a background subagent: a fully autonomous, headless agent with its own context window and the selected harness's normal host permissions. You choose the harness it runs on: pi (in-process pi session, inherits this environment's tools and config), claude (Claude Code), or codex (Codex CLI). Fire-and-forget: this returns immediately with an id. The subagent's final output is queued back to you as a message when it settles, or collect it explicitly with subagent_wait. Children cannot orchestrate more agents/workflows or ask the user, and cannot see this conversation, so the prompt must be self-contained. Only use trusted working directories. Max 4 subagents can be running at once across all harnesses.";
@@ -11,11 +17,10 @@ export const SUBAGENT_SPAWN_PROMPT_SNIPPET =
 /** Guides the parent model to delegate standalone tasks and avoid unnecessary blocking waits. */
 export const SUBAGENT_SPAWN_PROMPT_GUIDELINES = [
   "Use subagent_spawn to delegate self-contained tasks that can run in the background; give it a complete, standalone prompt.",
-  "For subagent_spawn, choose harness, model, and reasoning_effort deliberately and pass all three explicitly. Prefer pi; never omit model or reasoning_effort just to inherit the parent's settings. Choose the least expensive model sufficient for the task's complexity and risk.",
-  "Keep subagent_spawn within the current provider/subscription. For pi, use a full provider/model-id. Check PI_PROVIDER and PI_MODEL if needed. Do not switch providers, billing routes, or to another harness's credentials without user approval. If a preferred model is unavailable, check the available catalog and choose a suitable model from the same provider; do not silently fall back to another provider.",
-  "When the current provider is openai-codex, use this subagent_spawn task-to-model policy: search, fact extraction, and smart grep -> openai-codex/gpt-6-luna; snippets, short scripts, and small local edits -> openai-codex/gpt-6.1-terra; ordinary code review and end-to-end implementation -> openai-codex/gpt-6.1-sol; complex architecture, ambiguous debugging, and high-risk verification -> openai-codex/gpt-6-astra. For other providers, choose available models by the same task complexity criteria without switching providers.",
-  "For subagent_spawn, select reasoning_effort independently of the parent: low for straightforward lookup, medium for bounded scripts and ordinary review, high for complex implementation or difficult verification. Increase effort only when the task warrants it; do not inherit xhigh/max for routine work.",
-  "Do not use Astra for ordinary subagent_spawn review merely because the parent uses Astra. Delegate implementation to Sol and verify its result as the Astra parent. Spawn a separate Astra reviewer only when complexity, risk, or a specific need for independent verification justifies it; briefly state that reason before spawning.",
+  "For subagent_spawn, pass the user's requested model and/or reasoning_effort explicitly, regardless of task type. If a requested value is unavailable, explain and ask before substituting.",
+  "For subagent_spawn, you may independently override either default the user left unspecified. Choose any available model and supported effort that fit the task; the recommendations are not an allowlist.",
+  `For subagent_spawn with pi on openai-codex, omitted fields default to model=${PI_OPENAI_CODEX_DEFAULTS.model} and reasoning_effort=${PI_OPENAI_CODEX_DEFAULTS.reasoningEffort}. For simple searches, fact extraction, and smart grep, prefer openai-codex/gpt-6-luna with low effort.`,
+  "Prefer pi for subagent_spawn. Stay within the current provider and subscription unless the user approves switching providers, billing routes, or harness credentials. Check PI_PROVIDER and PI_MODEL if needed.",
   "After subagent_spawn, keep working; results arrive automatically. Only call subagent_wait when you cannot proceed without the result.",
 ];
 
@@ -29,9 +34,9 @@ export const SUBAGENT_SPAWN_PARAMETER_DESCRIPTIONS = {
   workingDir:
     "Trusted working directory for the autonomous child (default: current working directory)",
   model:
-    'Choose explicitly by task complexity and the subagent_spawn model policy. For pi, pass a full "provider/model-id" from the current provider; claude uses aliases such as "sonnet"/"opus", codex uses model slugs. Omission technically inherits the harness default, but is not the selection policy.',
+    `Use the user's requested model, otherwise choose freely or omit for the default (pi on openai-codex: ${PI_OPENAI_CODEX_DEFAULTS.model}). For pi, pass a full "provider/model-id"; claude uses aliases such as "sonnet"/"opus", codex uses model slugs.`,
   reasoningEffort:
-    "Choose explicitly for this task, independently of the parent. Prefer low for lookup, medium for bounded scripts/review, high for complex implementation/verification. The harness maps this shared scale to its nearest native equivalent. Do not omit merely to inherit the parent's effort.",
+    `Use the user's requested effort, otherwise choose independently or omit for the default (pi on openai-codex: ${PI_OPENAI_CODEX_DEFAULTS.reasoningEffort}). The harness maps this scale to its nearest native equivalent.`,
 };
 
 /** Builds the subagent_spawn result that tells the parent model how to continue or inspect the child. */
