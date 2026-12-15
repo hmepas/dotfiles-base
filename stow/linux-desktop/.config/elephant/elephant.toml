@@ -1,3 +1,4 @@
 # ~/.config/elephant/elephant.toml
 
+# menus:bw unlocks on demand instead of running rbw list at session startup.
 ignored_providers = ["1password", "bitwarden"]

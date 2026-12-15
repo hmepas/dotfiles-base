@@ -210,7 +210,35 @@ into this repo). Put the helper into `~/.gitconfig-local` instead:
 Root-owned parts (SDDM greeter, keyd Super+C/V) — see
 [`system/linux-desktop/README.md`](system/linux-desktop/README.md).
 
-**What lives where**
+#### Bitwarden in Walker
+
+`Ctrl+Space` → `bw ` (including the space) searches login names, usernames,
+folders and hosts. `rbw` is separate from Bitwarden Desktop: on a fresh machine
+run `rbw config set email <email>`, `rbw register` (official cloud), then
+`rbw unlock` and `rbw sync`. Keep the account config out of Git. When locked,
+press Enter in Walker and unlock through pinentry, never the search box.
+
+| Key | Action |
+|---|---|
+| Enter / Shift+Enter / Ctrl+Enter | Copy password / username / current TOTP |
+| Ctrl+O | Pick a field by label (including custom fields, URLs and notes); Enter copies it |
+| Ctrl+P | Type password without clipboard or Return; check the target first |
+| Ctrl+S / Ctrl+L | Sync / lock `rbw` (not Desktop) |
+
+Copies are marked sensitive for cliphist and Elephant and expire after 20 s
+unless replaced. Other apps can still read the clipboard. Typing checks the
+Hyprland window, **not** the focused field or site; prefer Bitwarden's
+origin-aware browser autofill on the web.
+
+Stale passwords or a missing `access_token` on `rbw sync`?
+See [rbw session recovery with backup and rollback](docs/rbw.md).
+
+When upgrading an existing desktop, install `rbw`, repeat the `linux-desktop`
+Stow command above, then restart `elephant.service` and relaunch Walker (or
+log out and back in). Leave the built-in Elephant `bitwarden` provider disabled:
+the `menus:bw` menu unlocks on demand.
+
+#### What lives where
 
 | Thing | Where |
 |---|---|
@@ -282,6 +310,7 @@ stow -n -v -t ~ -d stow shell   # dry-run, shows what will be symlinked
 | `stow/pi/` | Shared Pi extensions (incl. optional Keenable search/fetch) and prompt templates, same hosts as Claude |
 | `stow/agent-skills/` | Personal zk and xlsx skills shared by agents |
 | `docs/pi.md` | Pi setup, Mac settings snapshot, remaining Linux convergence |
+| `docs/rbw.md` | Bitwarden CLI sync diagnostics and session recovery for Walker |
 | `stow/shell/` | `.zshrc`, `.profile`, common zsh modules |
 | `stow/term/` | `.tmux.conf`, `starship.toml`, `tuios/config.toml` |
 | `stow/term-gui/` | Cross-platform GUI terminals (WezTerm, Ghostty) — any Mac or Linux desktop |

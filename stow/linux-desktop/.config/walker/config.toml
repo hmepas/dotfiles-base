@@ -34,8 +34,8 @@ prefix = "c "
 provider = "clipboard"
 
 [[providers.prefixes]]
-prefix = "bw " # или любой удобный
-provider = "bitwarden"
+prefix = "bw "
+provider = "menus:bw"
 
 # Запуск агента в ghostty: "cc <промпт>", "pi <промпт>", "agy <промпт>"
 [[providers.prefixes]]
@@ -49,3 +49,16 @@ provider = "menus:agent-pi"
 [[providers.prefixes]]
 prefix = "agy "
 provider = "menus:agent-agy"
+
+[providers.actions]
+"menus:bw" = [
+  { action = "unlock", label = "Разблокировать", default = true, bind = "Return" },
+  { action = "retry", label = "Обновить", default = true, bind = "Return" },
+  { action = "password", label = "Пароль", default = true, bind = "Return" },
+  { action = "username", label = "Логин", bind = "shift Return" },
+  { action = "totp", label = "2FA", bind = "ctrl Return" },
+  { action = "fields", label = "Поля", bind = "ctrl o" },
+  { action = "type", label = "Ввести", bind = "ctrl p" },
+  { action = "sync", label = "Обновить", bind = "ctrl s" },
+  { action = "lock", label = "Блокировка", bind = "ctrl l" },
+]

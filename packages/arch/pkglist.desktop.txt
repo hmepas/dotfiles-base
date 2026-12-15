@@ -29,6 +29,7 @@ blueman
 cliphist
 wl-clipboard
 wtype
+rbw  # Walker: bw <query> (separate from Bitwarden Desktop)
 jq
 
 # --- Screenshots ---
