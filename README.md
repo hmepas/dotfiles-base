@@ -279,10 +279,13 @@ See `SECRETS.md` (to be created as part of BW.md PRD). In the first iteration â€
 ```bash
 cd dotfiles-base
 git pull
-# stow links are already in place, changes are visible immediately
+./scripts/stow-sync
 ```
 
-When adding new files to a stow package â€” repeat `stow -t ~ -d stow <package>`.
+Existing links reflect edits immediately. `stow-sync` (Python 3) detects packages
+with at least one matching file or directory link in `$HOME`, previews both
+folding modes, then asks before applying. Use `./scripts/stow-sync -n` for
+preview only. It doesn't remove stale links or install unlinked packages.
 
 ## Unstow
 

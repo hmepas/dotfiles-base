@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Preview and confirm new links for already linked Stow packages."""
+
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+STOW = ROOT / "stow"
+HOME = Path.home().resolve()
+NO_FOLDING = {"agent-skills", "claude", "linux-desktop", "macos-common", "pi"}
+
+
+def linked(source, target):
+    # Check directory links before descending. Never follow unrelated links.
+    if target.is_symlink():
+        return os.path.abspath(target.parent / os.readlink(target)) == str(source)
+    if not source.is_dir() or source.is_symlink() or not target.is_dir():
+        return False
+    return any(linked(child, target / child.name) for child in source.iterdir())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("-n", "--dry-run", action="store_true", help="preview only")
+    args = parser.parse_args()
+
+    packages = [p.name for p in sorted(STOW.iterdir())
+                if p.is_dir() and not p.is_symlink() and linked(p, HOME)]
+    if not packages:
+        print("No linked packages found.")
+        return
+
+    commands = []
+    for filewise in (True, False):
+        group = [p for p in packages if (p in NO_FOLDING) == filewise]
+        if not group:
+            continue
+        flags = ["--no-folding"] if filewise else []
+        print("Preview", *flags, *group, flush=True)
+        cmd = ["-v", "-d", STOW, "-t", HOME, *flags, *group]
+        subprocess.run(["stow", "-n", *cmd], cwd=ROOT, check=True)
+        commands.append(cmd)
+
+    if args.dry_run:
+        return
+    try:
+        answer = input("Apply these changes? [y/N] ")
+    except EOFError:
+        return
+    if answer.strip().lower() in ("y", "yes"):
+        for cmd in commands:
+            subprocess.run(["stow", *cmd], cwd=ROOT, check=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        sys.exit(error.returncode)
+    except OSError as error:
+        sys.exit(str(error))
+    except KeyboardInterrupt:
+        sys.exit(130)
