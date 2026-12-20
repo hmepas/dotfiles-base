@@ -91,6 +91,11 @@ title = '(Co(py|nnect)|Move|Info|Pref)'
 manage = false
 
 [[wm.rules]]
+label = "emc2"
+app = '^emc2$'
+manage = false
+
+[[wm.rules]]
 label = "safari_prefs"
 app = '^Safari$'
 title = '^(General|(Tab|Password|Website|Extension)s|AutoFill|Se(arch|curity)|Privacy|Advance)$'
