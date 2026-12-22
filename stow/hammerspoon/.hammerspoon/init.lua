@@ -14,6 +14,7 @@ require("modules.windows")
 require("modules.modes.app_launch")
 require("modules.modes.service")
 require("modules.browser_guard")
+require("modules.mattermost_links")
 require("modules.cheatsheet") -- hyper-/ overlay (also loaded via modes)
 
 -- Optional: Fn-row media handling without Karabiner. See KARABINER_REPLACEMENT.md.

@@ -33,6 +33,7 @@ the `macos-obi` stow package (`~/.config/obi/scripts`, `~/.config/obi/config.tom
 | `modules/spaces.lua`             | alt-1..9 / alt-letters / alt-tab / window→space |
 | `modules/windows.lua`            | focus/swap/warp/resize/float/layouts/display |
 | `modules/cheatsheet.lua`         | hyper-/ hotkey overlay + mode popups (auto-generated from keybind registry) |
+| `modules/mattermost_links.lua`   | `mattermost://` URL handler, rewrites upstream host to local proxy |
 | `modules/modes/app_launch.lua`   | alt-a → ...                              |
 | `modules/modes/service.lua`      | hyper-`;` mode (all keys off)            |
 | `modules/media_keys.lua`         | hyper+Fxx → media keys (opt-in, not loaded) |
