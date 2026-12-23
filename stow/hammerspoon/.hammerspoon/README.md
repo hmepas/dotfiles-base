@@ -29,7 +29,7 @@ the `macos-obi` stow package (`~/.config/obi/scripts`, `~/.config/obi/config.tom
 | `modules/secure_input_watch.lua` | alert while Secure Input blocks hotkeys  |
 | `modules/input_sources.lua`      | cmd-space EN/RU, ctrl-cmd-c Chinese      |
 | `modules/apps.lua`               | alt-o/w/g/s/r/f                          |
-| `modules/calendar_image.lua`     | hold alt-q / alt-a then q calendar image |
+| `modules/calendar.lua`           | hold alt-q / alt-a then q production calendar |
 | `modules/spaces.lua`             | alt-1..9 / alt-letters / alt-tab / window→space |
 | `modules/windows.lua`            | focus/swap/warp/resize/float/layouts/display |
 | `modules/cheatsheet.lua`         | hyper-/ hotkey overlay + mode popups (auto-generated from keybind registry) |
@@ -37,6 +37,7 @@ the `macos-obi` stow package (`~/.config/obi/scripts`, `~/.config/obi/config.tom
 | `modules/modes/app_launch.lua`   | alt-a → ...                              |
 | `modules/modes/service.lua`      | hyper-`;` mode (all keys off)            |
 | `modules/media_keys.lua`         | hyper+Fxx → media keys (opt-in, not loaded) |
+| `assets/calendar.html`           | calendar page, days off per year in `DATA` |
 | `applescripts/`                  | notifications / menu / menu autohide, run by `system.lua` |
 
 # Update
