@@ -2,6 +2,20 @@
 
 Mini guide for Steam Launch Options on Hyprland/NVIDIA.
 
+## Start Steam games with the US keyboard layout
+
+After stowing `linux-desktop`, run `systemctl --user daemon-reload` and
+`systemctl --user enable --now steam-layout.service`. Disable with
+`systemctl --user disable --now steam-layout.service`.
+
+The helper follows Steam's `gameprocess_log.txt` and Hyprland focus events.
+It selects layout 0 (`us` in `us,ru`) while Steam is launching a game, before
+Celeste/FNA reads the keyboard map. When another application has focus during
+launch it waits for the game window instead; for Celeste, launch from the Steam
+library and keep it focused until the game opens. Alt+Space or Waybar overrides
+are remembered per running AppID across Alt+Tab. Leaving the game restores the
+desktop layout. The next launch starts in English again.
+
 ## RDR2: HDR + NVIDIA features via gamescope (Valve Proton path)
 
 Steam → game → Properties → Launch Options:

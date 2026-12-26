@@ -285,6 +285,16 @@ hl.window_rule({
     workspace  = "7",
 })
 
+-- UO Outlands (non-Steam shortcut): keep the launcher and ClassicUO windowed.
+hl.window_rule({
+    name       = "outlands-windowed",
+    match      = { class = "^(steam_app_4032604090)$" },
+    fullscreen = false,
+    float      = true,
+    center     = true,
+    workspace  = "7",
+})
+
 -- Soldat (638490): keep windowed and banish Wine's empty-title explorer.exe
 -- helper window so it does not appear as a fullscreen white backdrop.
 hl.window_rule({

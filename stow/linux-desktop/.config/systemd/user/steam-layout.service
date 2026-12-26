@@ -1,0 +1,13 @@
+[Unit]
+Description=Separate keyboard layout for Steam games on Hyprland
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.config/hypr/scripts/steam-layout.py
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=graphical-session.target
