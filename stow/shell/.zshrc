@@ -105,19 +105,25 @@ if [[ -t 0 ]] && command -v gpg &> /dev/null; then
   export GPG_TTY=$(tty)
 fi
 
-# --- Tmux Auto-start on SSH ---
-# Check if not already in tmux and connected via SSH
-if [[ -z "$TMUX" && -n "$SSH_TTY" ]]; then
-  # Try to attach to the first unattached session
-  FIRST_UNATTACHED=$(tmux list-sessions -F '#{session_name}:#{?session_attached,attached,unattached}' 2>/dev/null | grep ':unattached$' | head -n 1 | cut -d: -f1)
-  if [[ -n "$FIRST_UNATTACHED" ]]; then
-    tmux attach-session -t "$FIRST_UNATTACHED" && exit 0
+# --- Persistent sessions on SSH ---
+if [[ -n "$SSH_TTY" && -z "$TMUX" && -z "$TUIOS_ENV" ]]; then
+  if [[ $HOST == hmepas-hyperland ]] && (( $+commands[tuios] && $+commands[jq] )); then
+    # Reuse a detached SSH session, never a desktop session or an active client.
+    FIRST_UNATTACHED=$(tuios ls --json | jq -r '
+      first(.[] | select(.attached == false) | .name | select(startswith("ssh-"))) // empty
+    ')
+    tuios attach --create --terminal-mode "${FIRST_UNATTACHED:-ssh-$$}" && exit 0
+    echo "tuios failed to start" >&2
   else
-    # No unattached sessions, create a new one named by date
-    DATE=$(date +"%a_%H.%M") # Adjusted date format slightly
-    tmux new-session -s "$DATE" && exit 0
+    FIRST_UNATTACHED=$(tmux list-sessions -F '#{session_name}:#{?session_attached,attached,unattached}' 2>/dev/null | grep ':unattached$' | head -n 1 | cut -d: -f1)
+    if [[ -n "$FIRST_UNATTACHED" ]]; then
+      tmux attach-session -t "$FIRST_UNATTACHED" && exit 0
+    else
+      DATE=$(date +"%a_%H.%M")
+      tmux new-session -s "$DATE" && exit 0
+    fi
+    echo "tmux failed to start" >&2
   fi
-  echo "tmux failed to start" >&2
 fi
 
 # --- Load Local/Machine-Specific Config ---
