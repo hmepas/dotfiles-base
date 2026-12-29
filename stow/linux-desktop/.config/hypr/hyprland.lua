@@ -612,7 +612,9 @@ bind(mainMod .. " + F1", "Система", "Начать или останови
 -- Computer use: handoff mode shared by all agent harnesses (~/bin/cu). Only these
 -- binds or a manual `cu on` arm it; Escape is the breaker.
 bind(mainMod .. " + F12", "Система", "Отдать управление агенту (computer use ON)", hl.dsp.exec_cmd("~/bin/cu on"))
-bind(mainMod .. " + Escape", "Система", "Забрать управление у агента (computer use OFF)", hl.dsp.exec_cmd("~/bin/cu off"))
+-- Keep the breaker global, but let tuios receive Option+Esc to enter window mode.
+bind(mainMod .. " + Escape", "Система", "Забрать управление у агента (computer use OFF)",
+    hl.dsp.exec_cmd("~/bin/cu off"), { non_consuming = true })
 
 -- Cheatsheet: Caps Lock is Hyper in this configuration.
 bind(hyper .. " + H", "Справка", "Поиск по всем сочетаниям", hl.dsp.exec_cmd("~/.config/hypr/scripts/keybindings-cheatsheet.py --rofi"))

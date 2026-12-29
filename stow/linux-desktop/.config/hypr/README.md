@@ -39,6 +39,10 @@ refer to the PC legends before the swap, the new ones to the Mac legends.
 | Yazi / Pi prompt preview | Win + E / Alt + E | ⌘ + E / ⌥ + E |
 | Ghostty tabs (9 = last) | Alt + 1…9 | ⌘ + 1…9 |
 | Window screenshot / OBS / agent control on / off | Win + Print / F1 / F12 / Esc | ⌥ + Print / F1 / F12 / Esc |
+| tuios window mode | Alt + Esc | ⌥ + Esc (also Ctrl+A, then Esc) |
+
+Hyprland passes ⌥+Esc through to the focused app while also revoking agent
+control. In tuios, use `i` or `Enter` to return to terminal mode.
 
 Caps Lock remains Hyper (Mod3); Ctrl+Space still opens Walker. This is not a
 blanket Command→Ctrl remap. Alt shortcuts bound by Hyprland take precedence
