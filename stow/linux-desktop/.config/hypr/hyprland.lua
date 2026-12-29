@@ -70,7 +70,6 @@ hl.on("hyprland.start", function()
     -- and another one for myself
     hl.exec_cmd("ghostty")
 
-    hl.exec_cmd("snappy-switcher --daemon")
     hl.exec_cmd("swaync") -- notifications
 end)
 
@@ -582,7 +581,8 @@ bind("XF86AudioPrev",  "Медиа", "Предыдущий трек",     hl.dsp
 bind("CTRL + SPACE", "Приложения", "Открыть Walker", hl.dsp.exec_cmd([[nc -U "$XDG_RUNTIME_DIR/walker/walker.sock"]]))
 bind("ALT + SPACE", "Ввод", "Сменить раскладку", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 
--- snappy-switcher: --mod alt is required since 4.0.0, and must match the modifier
+-- snappy-switcher.service starts with graphical-session.target and restarts on monitor loss.
+-- --mod alt is required since 4.0.0, and must match the modifier
 -- in this bind, otherwise only the first Tab works (toggle mode, no dismiss-on-release).
 bind("ALT + TAB", "Навигация", "Переключиться на следующее окно", hl.dsp.exec_cmd("snappy-switcher next --mod alt"))
 

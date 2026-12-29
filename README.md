@@ -193,7 +193,9 @@ stow -t ~ -d stow term-gui
 stow --no-folding -t ~ -d stow linux-desktop
 
 # Post-steps
-systemctl --user enable --now elephant.service   # walker backend
+systemctl --user daemon-reload
+systemctl --user enable --now elephant.service          # walker backend
+systemctl --user enable --now snappy-switcher.service   # Alt+Tab, restart on monitor loss
 ./scripts/set-mpv-defaults.sh                    # mpv for all video/*
 git clone https://github.com/familyfriendlymikey/mpv-cut ~/.config/mpv/scripts/mpv-cut
 ```
