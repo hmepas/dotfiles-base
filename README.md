@@ -195,7 +195,7 @@ stow --no-folding -t ~ -d stow linux-desktop
 # Post-steps
 systemctl --user daemon-reload
 systemctl --user enable --now elephant.service          # walker backend
-systemctl --user enable --now snappy-switcher.service   # Alt+Tab, restart on monitor loss
+systemctl --user enable --now snappy-switcher.service   # Super+Tab, restart on monitor loss
 ./scripts/set-mpv-defaults.sh                    # mpv for all video/*
 git clone https://github.com/familyfriendlymikey/mpv-cut ~/.config/mpv/scripts/mpv-cut
 ```
@@ -209,8 +209,10 @@ into this repo). Put the helper into `~/.gitconfig-local` instead:
 	helper = !/usr/bin/gh auth git-credential
 ```
 
-Root-owned parts (SDDM greeter, keyd Super+C/V) — see
-[`system/linux-desktop/README.md`](system/linux-desktop/README.md).
+Install the [system keyd config](system/linux-desktop/README.md) together with
+Hyprland: it swaps **left** Win/Alt to give `Ctrl | Alt (Option) | Super (Command) | Space`.
+See the [shortcut table](stow/linux-desktop/.config/hypr/README.md#keyboard) and
+[SDDM setup](system/linux-desktop/README.md#sddm--wayland-greeter-on-labwc-session-hyprland-uwsm).
 
 #### Bitwarden in Walker
 

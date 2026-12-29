@@ -39,7 +39,7 @@ class Layouts:
         current = next((k["active_layout_index"] for k in keyboards if k["main"]), None)
         if current is None:
             return
-        # Sample on departure, so Alt+Space and Waybar both override the default.
+        # Sample on departure, so Super+Space and Waybar both override the default.
         self.saved[self.active] = current
         target = self.saved.get(app, 0)  # kb_layout = us,ru
         if current != target:

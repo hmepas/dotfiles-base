@@ -392,10 +392,10 @@ def render_visual_map(bindings: list[Binding], destination: Path) -> None:
         + [("comma", ",", 1.0), ("period", ".", 1.0), ("slash", "/", 1.0), (None, "Shift", 2.55)],
         [
             (None, "Ctrl", 1.3),
-            (None, "Super", 1.3),
-            (None, "Alt", 1.3),
+            (None, "Alt / Option", 1.3),
+            (None, "Super / Cmd", 1.3),
             ("space", "Space", 5.2),
-            (None, "Alt", 1.3),
+            (None, "AltGr", 1.3),
             ("left", "←", 1.0),
             ("down", "↓", 1.0),
             ("up", "↑", 1.0),
@@ -435,7 +435,7 @@ def render_visual_map(bindings: list[Binding], destination: Path) -> None:
         svg_text(
             margin_x,
             82,
-            "Su = Super   Hy = Hyper/Caps Lock   C = Ctrl   A = Alt   Sh = Shift   Expo = режим обзора",
+            "A = Alt/Option   Su = Super/Command   Hy = Hyper/Caps Lock   C = Ctrl   Sh = Shift   Expo = режим обзора",
             "legend",
         ),
         svg_text(
@@ -623,11 +623,12 @@ def waybar_payload(bindings: list[Binding]) -> dict[str, str]:
     ]
     favorites = (
         (4, "space"),       # Ctrl+Space
-        (8, "tab"),         # Alt+Tab
-        (64, "q"),          # Super+Q
-        (64, "e"),          # Super+E
-        (64, "t"),          # Super+T
+        (64, "space"),      # Super+Space
         (64, "tab"),        # Super+Tab
+        (8, "tab"),         # Alt+Tab
+        (8, "q"),           # Alt+Q
+        (64, "e"),          # Super+E
+        (8, "t"),           # Alt+T
         (64 + 8, "c"),      # Super+Alt+C
         (0, "print"),       # Print
         (32, "right"),      # Hyper+Right

@@ -12,8 +12,8 @@ The helper follows Steam's `gameprocess_log.txt` and Hyprland focus events.
 It selects layout 0 (`us` in `us,ru`) while Steam is launching a game, before
 Celeste/FNA reads the keyboard map. When another application has focus during
 launch it waits for the game window instead; for Celeste, launch from the Steam
-library and keep it focused until the game opens. Alt+Space or Waybar overrides
-are remembered per running AppID across Alt+Tab. Leaving the game restores the
+library and keep it focused until the game opens. Super+Space or Waybar overrides
+are remembered per running AppID across Super+Tab. Leaving the game restores the
 desktop layout. The next launch starts in English again.
 
 ## RDR2: HDR + NVIDIA features via gamescope (Valve Proton path)
@@ -135,7 +135,7 @@ grep r_HDROutput "$HOME/.local/share/Steam/steamapps/compatdata/1771300/pfx/driv
   "windowed" and come back that way.
 - Nested `gamescope --hdr-enabled` also works on Valve Proton, but HDR is revoked the moment the
   gamescope window leaves fullscreen and gamescope does not re-enable it on its own
-  (toggle fullscreen off/on with Super+Shift+F, then reopen the game's graphics settings).
+  (toggle fullscreen off/on with Alt+Shift+F, then reopen the game's graphics settings).
 - `hyprctl monitors` → `colorManagementPreset` shows the configured preset (`srgb`), not the live
   HDR state; use the game's own HDR toggle / config as the signal.
 - Not related to HDR: the "brightness flicker" fix from 2026-11-04 was VRR off (`vrr = 0`),

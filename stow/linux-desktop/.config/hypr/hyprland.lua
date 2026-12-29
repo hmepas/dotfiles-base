@@ -284,16 +284,6 @@ hl.window_rule({
     workspace  = "7",
 })
 
--- UO Outlands (non-Steam shortcut): keep the launcher and ClassicUO windowed.
-hl.window_rule({
-    name       = "outlands-windowed",
-    match      = { class = "^(steam_app_4032604090)$" },
-    fullscreen = false,
-    float      = true,
-    center     = true,
-    workspace  = "7",
-})
-
 -- Soldat (638490): keep windowed and banish Wine's empty-title explorer.exe
 -- helper window so it does not appear as a fullscreen white backdrop.
 hl.window_rule({
@@ -350,13 +340,9 @@ hl.config({
         -- misc:typo puts typographic chars on levels 3/4 of the keys (e.g. "-" -> — and –) in all layouts;
         -- lv3:ralt_switch makes Right Alt the AltGr key that reaches those levels.
         -- Result: AltGr+"-" types an em dash (—), AltGr+Shift+"-" an en dash (–).
-        -- Super+Shift+"-" (like Alt+Shift+"-" on macOS) is remapped to AltGr+"-" by keyd, below
-        -- the compositor, so there is no race with held modifiers. In /etc/keyd/default.conf:
-        --   [meta+shift]
-        --   minus = G-minus
-        -- then: sudo keyd reload
-        -- Layout switching is a real bind ("Сменить раскладку" below), not grp:alt_space_toggle:
-        -- an XKB toggle also reaches the focused client, and ghostty encodes it as ESC + space.
+        -- keyd swaps Left Win/Alt and maps Option+Shift+minus to AltGr+minus below XKB.
+        -- Do not also swap via altwin here. See system/linux-desktop/keyd/default.conf.
+        -- Consume Super+Space in a bind below: an XKB layout toggle also reaches Ghostty.
         kb_options = "caps:hyper,misc:typo,lv3:ralt_switch",
         kb_rules   = "",
 
@@ -440,9 +426,11 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 ---- KEYBINDINGS ----
 ---------------------
 
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+-- After keyd, left of Space: Ctrl | Option (physical Win) | Command (physical Alt).
+local mainMod = "ALT"   -- Option: window management stays on the same physical key
+local cmdMod  = "SUPER" -- Command: layout, app switching, text navigation and clipboard
 local moveMod = mainMod .. " + SHIFT"
-local swapMod = mainMod .. " + ALT"
+local swapMod = mainMod .. " + " .. cmdMod
 local hyper   = "MOD3"  -- Caps Lock remapped via kb_options = caps:hyper
 
 -- Keep descriptions beside the actions. `hyprctl binds -j` exposes them to the
@@ -458,7 +446,8 @@ bind(mainMod .. " + Q", "Окна", "Закрыть активное окно", 
 -- ordered shutdown instead of pulling Hyprland out from under its clients.
 -- removed not to be accidentally pressed
 -- bind(mainMod .. " + M", "Система", "Завершить сеанс Hyprland", hl.dsp.exec_cmd("uwsm stop"))
-bind(mainMod .. " + E", "Приложения", "Открыть Yazi", hl.dsp.exec_cmd("ghostty --gtk-single-instance=false --class=\"com.mitchellh.ghostty.yazifloat\" -e " .. fileManager))
+-- Leave Alt+E to the focused app (Pi previews prompt expansions with it).
+bind(cmdMod .. " + E", "Приложения", "Открыть Yazi", hl.dsp.exec_cmd("ghostty --gtk-single-instance=false --class=\"com.mitchellh.ghostty.yazifloat\" -e " .. fileManager))
 bind(mainMod .. " + R", "Приложения", "Меню приложений", hl.dsp.exec_cmd(menu))
 bind(moveMod .. " + P", "Окна", "Переключить псевдотайлинг", hl.dsp.window.pseudo())
 bind(mainMod .. " + comma", "Окна", "Поменять направление разделения", hl.dsp.layout("togglesplit"))
@@ -515,11 +504,11 @@ hl.window_rule({
     no_focus = true,
 })
 
--- Arrows act as Home/End inside the focused window
-bind(mainMod .. " + left",  "Навигация", "Home в активном окне",      hl.dsp.send_shortcut({ mods = "",     key = "home", window = "activewindow" }))
-bind(mainMod .. " + right", "Навигация", "End в активном окне",       hl.dsp.send_shortcut({ mods = "",     key = "end",  window = "activewindow" }))
-bind(mainMod .. " + up",    "Навигация", "Ctrl+Home в активном окне", hl.dsp.send_shortcut({ mods = "CTRL", key = "home", window = "activewindow" }))
-bind(mainMod .. " + down",  "Навигация", "Ctrl+End в активном окне",  hl.dsp.send_shortcut({ mods = "CTRL", key = "end",  window = "activewindow" }))
+-- Command+arrows for line/document edges; Option+arrows go to zsh/tuios.
+bind(cmdMod .. " + left",  "Навигация", "Home в активном окне",      hl.dsp.send_shortcut({ mods = "",     key = "home", window = "activewindow" }))
+bind(cmdMod .. " + right", "Навигация", "End в активном окне",       hl.dsp.send_shortcut({ mods = "",     key = "end",  window = "activewindow" }))
+bind(cmdMod .. " + up",    "Навигация", "Ctrl+Home в активном окне", hl.dsp.send_shortcut({ mods = "CTRL", key = "home", window = "activewindow" }))
+bind(cmdMod .. " + down",  "Навигация", "Ctrl+End в активном окне",  hl.dsp.send_shortcut({ mods = "CTRL", key = "end",  window = "activewindow" }))
 
 -- Move focus with hjkl
 bind(mainMod .. " + h", "Навигация", "Фокус влево",  hl.dsp.focus({ direction = "l" }))
@@ -579,12 +568,12 @@ bind("XF86AudioPlay",  "Медиа", "Играть или пауза",    hl.dsp
 bind("XF86AudioPrev",  "Медиа", "Предыдущий трек",     hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
 bind("CTRL + SPACE", "Приложения", "Открыть Walker", hl.dsp.exec_cmd([[nc -U "$XDG_RUNTIME_DIR/walker/walker.sock"]]))
-bind("ALT + SPACE", "Ввод", "Сменить раскладку", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
+bind(cmdMod .. " + SPACE", "Ввод", "Сменить раскладку", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 
 -- snappy-switcher.service starts with graphical-session.target and restarts on monitor loss.
--- --mod alt is required since 4.0.0, and must match the modifier
--- in this bind, otherwise only the first Tab works (toggle mode, no dismiss-on-release).
-bind("ALT + TAB", "Навигация", "Переключиться на следующее окно", hl.dsp.exec_cmd("snappy-switcher next --mod alt"))
+-- The dismissal modifier must match the bind for repeated Tab and release to work.
+bind(cmdMod .. " + TAB", "Навигация", "Переключиться на следующее окно",
+    hl.dsp.exec_cmd("snappy-switcher next --mod " .. cmdMod:lower()))
 
 bind(hyper .. " + B", "Приложения", "Открыть Chrome", hl.dsp.exec_cmd("google-chrome-stable"))
 
@@ -609,12 +598,8 @@ bind(hyper .. " + W", "Приложения", "Открыть или сфоку�
 bind(hyper .. " + O", "Приложения", "Открыть или сфокусировать Obsidian",  focus_or_launch("class:obsidian", "obsidian"))
 bind(hyper .. " + G", "Приложения", "Открыть или сфокусировать Telegram",  focus_or_launch("class:org.telegram.desktop", "Telegram"))
 
--- not working, while hyprctl globalshortcuts shows toggle_quick_terminal
--- hl.bind(mainMod .. " + slash", hl.dsp.global("toggle_quick_terminal"))
--- bind(mainMod .. " + slash", "Терминал", "Передать Super+/ быстрому терминалу", hl.dsp.pass({ window = "class:^(com\\.mitchellh\\.ghostty\\.quickterm)$" }))
-
--- Clipboard history
-bind(mainMod .. " + ALT + c", "Буфер обмена", "История буфера обмена", hl.dsp.exec_cmd([[cliphist list | rofi -dmenu --matching fuzzy | cliphist decode | tee >(wl-copy) | wl-copy -p && wtype -M shift -k Insert -m shift]]))
+-- Clipboard history (keyd passes Option+Command+C through instead of copying).
+bind(swapMod .. " + c", "Буфер обмена", "История буфера обмена", hl.dsp.exec_cmd([[cliphist list | rofi -dmenu --matching fuzzy | cliphist decode | tee >(wl-copy) | wl-copy -p && wtype -M shift -k Insert -m shift]]))
 
 -- Screenshot
 bind("Print", "Снимки экрана", "Выбрать область", hl.dsp.exec_cmd("hyprshot -m region -- ~/bin/screenshot-edit"))
@@ -728,7 +713,7 @@ if hl.plugin.hyprexpo ~= nil then
 
     -- Plugin Lua helpers execute immediately, so each call belongs inside a
     -- bind callback; unlike hl.dsp.*, they do not return dispatcher objects.
-    -- Super + Tab (Mac OS X Mission Control alternative)
+    -- Option+Tab: overview; Command+Tab is the window switcher.
     bind(mainMod .. " + tab", "Обзор", "Показать обзор рабочих столов", function()
         hl.plugin.hyprexpo.expo("toggle")
     end)

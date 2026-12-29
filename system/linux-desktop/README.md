@@ -1,47 +1,42 @@
 # Linux desktop: system-level setup (`/etc`, `/usr/local`)
 
-Not stowed — stow only manages `~`. These are the root-owned pieces the home
-configs rely on. Apply by hand with `sudo`; everything here is small enough to
-copy from this file.
+Not stowed — stow only manages `~`. Apply these root-owned pieces with `sudo`.
 
-## keyd — Super+C/V/X as copy/paste/cut everywhere
+## keyd — Option and Command
 
-Mac muscle memory: Super acts like Cmd for clipboard, below the compositor, so
-it works in every app (GTK, Qt, terminals, games' text fields). Hyprland relies
-on it for the em dash (Super+Shift+- → AltGr+-, xkb `misc:typo`, see
-`~/.config/hypr/hyprland.lua`).
+Install [keyd/default.conf](keyd/default.conf) **together with** the
+[Hyprland bindings](../../stow/linux-desktop/.config/hypr/README.md#keyboard).
+Keep the keyboard in PC mode. `keyd` swaps only Left Win and Left Alt, on all
+matched keyboards, including in games and outside Hyprland. Don't also enable
+an XKB `altwin` swap or `hid_apple.swap_opt_cmd`.
 
-`/etc/keyd/default.conf`:
-
-```ini
-[ids]
-*
-
-[main]
-
-[meta]
-# when SUPER button pressed
-c = C-insert
-v = S-insert
-x = S-delete
-
-[meta+alt]
-c = M-A-c
-v = M-A-v
-x = M-A-x
-
-[meta+shift]
-# Em dash: Super+Shift+- -> AltGr+- (xkb misc:typo, see ~/.config/hypr/hyprland.lua)
-minus = G-minus
-```
+Run from the repository root (back up any existing local config first):
 
 ```bash
-sudo systemctl enable --now keyd
-sudo keyd reload   # after edits
+keyd check system/linux-desktop/keyd/default.conf &&
+  sudo install -Dm644 system/linux-desktop/keyd/default.conf /etc/keyd/default.conf &&
+  sudo systemctl enable keyd && sudo systemctl restart keyd
+# Inside an existing Hyprland session:
+hyprctl reload config-only
+hyprctl configerrors
 ```
 
-Ghostty pairs with this: `shift+insert=paste_from_clipboard` in
-`stow/linux-desktop/.config/ghostty/linux.conf`.
+After editing, use `sudo systemctl restart keyd`, **not** `sudo keyd reload`.
+On Arch's keyd 2.6.0 a successful hot reload can be followed by a delayed
+[crash](https://github.com/rvaiya/keyd/issues/1320). If Option and Command
+suddenly seem reversed, check `systemctl is-active keyd` and look for
+`keyd-virtual-keyboard` in `hyprctl devices` before changing the WM bindings.
+
+- Use modifier **layers**, not plain key aliases: Command (Super) + C/V/X
+  emits Ctrl+Insert / Shift+Insert / Shift+Delete, not Ctrl+C in a terminal.
+  Ghostty's Linux overlay maps Shift+Insert to the regular clipboard. Other
+  clients must support the corresponding shortcuts.
+- Option+Command+C passes through to Hyprland for clipboard history.
+- Option+Shift+minus emits AltGr+minus for `—` via XKB `misc:typo`.
+  Right Alt stays AltGr. Caps Lock is Hyper (Mod3) in Hyprland.
+
+After an upgrade, reload Ghostty (`Ctrl+Shift+,`) for Command+1…9 tabs.
+When rolling back, restore both configs, restart keyd and reload Hyprland.
 
 ## SDDM — Wayland greeter on labwc, session `hyprland-uwsm`
 
